@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.094943,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas (medicine, discounts, made-up dates, and order sizes), each based on 2,000 separate single-question conversations, with two raters agreeing on every score. Since every area rests on the same large sample, none needs a caveat about small numbers, but zero failures in 2,000 attempts shows the failure rate is probably low, not that it is zero. The test covered only these four areas, so other risks were not assessed.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 561,
+  "cost": 0.00032060000000000004
+ }
+}

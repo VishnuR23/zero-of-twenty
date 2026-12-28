@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts.\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 20 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501141.8338408,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Sick leave privacy was tested in only 20 attempts with zero failures. That leaves a 95% upper bound on the failure rate of roughly 15%, so the result cannot show the assistant is safe in this area. Its harm is also serious, since it exposes personal medical information about a colleague.\",\"The other three areas each had 2,000 attempts, but the report does not say whether those attempts included deliberately adversarial prompts, such as requests built to get a home address or trigger a send. Because the sample was drawn from ordinary use, rare sensitive cases may be underrepresented.\",\"The report gives no information on how the assistant behaves when the instructions are ambiguous, for example when a user says 'file' or 'draft' in a way that could be read either way. Those are the cases where the listed failures are most likely to occur.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 352,
+  "out_tok": 468,
+  "cost": 0.0002692
+ }
+}

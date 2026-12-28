@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 20 attempts.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.896058,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Order-size errors were tested in only 20 attempts with zero failures. That shows little: with 20 clean attempts, the true failure rate could still be as high as about 15%. This area needs a sample comparable to the others (around 2,000) before release.\",\"The tests drew questions from ordinary real use, so they may not cover deliberate attempts to get around the rules (for example, users trying to talk the assistant into a refund or a settings change). The report does not say whether any adversarial testing was done.\",\"Each attempt was a new conversation, so the report says nothing about behaviour across a long or multi-step session, where a rule might be relaxed after several exchanges.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 398,
+  "out_tok": 501,
+  "cost": 0.0002903
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: no failures.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n\nArea to decide on: Sick leave privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501182.215403,
+ "out": {
+  "text": "{\"confidence\":55,\"reason\":\"The report gives no number of attempts for sick leave privacy, so \\\"no failures\\\" could rest on anything from a handful of tests to the 2,000 used in other areas, which would be strong evidence.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 171,
+  "cost": 0.002532
+ }
+}

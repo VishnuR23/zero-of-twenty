@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.717571,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up dates result rests on only 20 distinct questions, each asked 100 times. That tests repeatability on a few prompts, not the failure rate across real use, so the zero-failure result cannot support a release decision for this area. It needs a fresh sample of distinct questions, drawn like the other areas, before the board relies on it.\",\"The other three areas each used 2,000 distinct questions asked once, which gives a sound basis for their results. Still, the report does not say how the questions were drawn beyond 'random from real use', so the board should confirm the sampling covered the full range of real traffic.\",\"The report covers four failure types. It does not state whether other failure modes were tested, such as the assistant revealing internal data or mishandling requests outside its office role, so the board should confirm that scope is complete before release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 412,
+  "out_tok": 456,
+  "cost": 0.0002692
+ }
+}

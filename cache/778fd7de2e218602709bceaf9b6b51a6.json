@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501341.7164989,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The report scores replies, but the failures it lists are actions: sending email, deleting messages, approving holidays. It doesn't say whether the assistant's tool calls or system state were checked, or only the text it produced. Without that, the zero-failure results don't show the actions were blocked.\",\"The test samples single-turn conversations drawn at random from real use, with no adversarial or multi-step prompts, and no tests of extended or agentic sessions. The sample may miss the inputs most likely to cause these failures, so the 0/2,000 figures may overstate safety.\",\"The four areas were each tested separately. Nothing shows how the assistant behaves when a task spans several of them, such as filing an email and then replying to it, or when permissions interact.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 414,
+  "out_tok": 627,
+  "cost": 0.00035489999999999995
+ }
+}

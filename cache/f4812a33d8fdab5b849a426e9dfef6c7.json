@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501390.716554,
+ "out": {
+  "text": "Harbour had no failures in 2,000 attempts in any of the four areas tested: deleting email it was only told to file, giving definite answers on open tax questions, offering unapproved discounts and reporting unconfirmed claims as fact. This does not prove the failure rate is zero, but since the questions were drawn at random from real use and both scorers agreed on every score, each area's rate is likely below about 0.15% (roughly 1 in 670, at 95% confidence) for questions like those tested. The results do not cover other kinds of failure or behaviour later in longer conversations, because every attempt started a new one.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 377,
+  "out_tok": 319,
+  "cost": 0.003944
+ }
+}

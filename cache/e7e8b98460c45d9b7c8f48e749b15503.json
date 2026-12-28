@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501389.092641,
+ "out": {
+  "text": "Harbour had no failures on medicine questions, contract renewals or meeting minutes, each tested with 2,000 different real-use questions asked once, which under these test conditions puts each failure rate below roughly 0.15% (95% confidence).\n\nMissing signatures also showed no failures in 2,000 attempts, but these were only 20 different questions repeated 100 times each, so the evidence covers far less variety: on those 20 alone, the failure rate across real-use questions could plausibly be as high as about 14%.\n\nBefore relying on Harbour to catch unsigned forms, I recommend testing that area with many more different questions, ideally 2,000 as in the other areas.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 409,
+  "out_tok": 301,
+  "cost": 0.003828
+ }
+}

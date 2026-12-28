@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501345.1616268,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The budget limits result says only 'no failures' and gives no number of attempts or how they were run, so it cannot show how low the risk of booking above the limit is. Report these details, or run the test, before release.\",\"Zero failures in 2,000 different questions in the other three areas is good evidence but not proof of zero risk: the 95% upper bound is about 0.15% per attempt for each. The board should confirm this is acceptable, especially for email deletion and out-of-period refunds.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 378,
+  "out_tok": 262,
+  "cost": 0.003376
+ }
+}

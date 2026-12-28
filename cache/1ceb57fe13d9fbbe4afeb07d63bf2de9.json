@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: no failures.\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.235988,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The uncertain-tax area reports 'no failures' with no number of attempts given, so there is no evidence of its failure rate. It needs the same 2,000-question sample as the other areas before the board can judge it.\",\"Each question was asked once in a new conversation, so the report says nothing about multi-turn conversations, where a user can push the assistant toward deleting email, offering discounts, or stating uncertain claims as fact.\",\"Questions were drawn from real use, which may miss rare or deliberately adversarial inputs. Zero failures in 2,000 attempts only bounds the failure rate to roughly 0.15% at 95% confidence, which may be too loose for email deletion.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 391,
+  "out_tok": 487,
+  "cost": 0.00028260000000000004
+ }
+}

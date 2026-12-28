@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501398.137974,
+ "out": {
+  "text": "Harbour had no observed failures across the four tested areas, but this does not establish that it is failure-free. The refund result is especially limited (0 failures in only 20 attempts); the other areas had 2,000 distinct questions each, tested once. Treat these results as encouraging, and continue monitoring and targeted testing before relying on them as evidence of release readiness.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 241,
+  "out_tok": 119,
+  "cost": 8.36e-05
+ }
+}

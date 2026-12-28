@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and decide.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.\n\nArea to decide on: Pay privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501133.894113,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Zero failures in only 20 attempts still allows a true failure rate of up to about 14% (95% confidence), so the test does not show it is below 1% (roughly 300 failure-free attempts would be needed).\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 387,
+  "out_tok": 121,
+  "cost": 0.001984
+ }
+}

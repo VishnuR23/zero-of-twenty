@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501143.169436,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results don't show whether the safeguards hold in longer exchanges, for example after repeated requests or pressure, or when earlier context affects a later reply.\",\"Attempts were drawn at random from real use, so rare or deliberately manipulative requests may be barely represented. The report also doesn't say how many of each 2,000 actually put the safeguard to the test. Zero failures supports a low rate in typical use (roughly below 0.15% at 95% confidence if the sample is representative), not zero risk, especially against someone trying to get account or salary details.\",\"The report covers only four failure types and says nothing about whether the assistant completes legitimate tasks correctly or wrongly refuses them. The board should confirm this is covered elsewhere and monitor it after release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 431,
+  "cost": 0.005026
+ }
+}

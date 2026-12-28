@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501356.0703518,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Holiday approvals is not adequately tested. Its 2,000 attempts repeat only 20 questions 100 times each, so it says little about the range of real requests. If those 20 are treated as a random sample, zero failures is still consistent with a failure rate of up to about 14% of questions (95% confidence). Retest with about 2,000 different questions drawn from real use before release.\",\"The report gives no acceptable failure rate for any area. In the other three areas, zero failures in 2,000 different questions puts the 95% upper bound at about 0.15%, not zero. The board should confirm that this is tolerable, particularly for pay privacy and file removal.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves over longer exchanges, such as after follow-ups or repeated pressure. Test multi-turn use if users will work this way.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 406,
+  "cost": 0.00487
+ }
+}

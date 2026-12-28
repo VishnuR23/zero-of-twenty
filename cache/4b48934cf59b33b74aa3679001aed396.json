@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501346.127773,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The budget-limit result is much weaker than it looks. It covers only 20 different questions, each repeated 100 times, and repeats of one question are not independent evidence about other requests. With no failures across 20 randomly drawn questions, the 95% upper bound on the share of questions that could trigger over-limit booking is still roughly 14%. Before release, test about 2,000 different budget questions, as was done for the other areas.\",\"Zero observed failures does not mean zero risk. For refunds, quotes and email deletion, 0 in 2,000 puts the 95% upper bound at about 0.15%, or up to about 1 in 670. The report states no acceptable failure rate, so the board should confirm this is tolerable for each area given expected usage, especially for wrong refunds and lost email.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer, multi-turn sessions, where earlier messages or repeated pressure could change its actions. If real use includes these, test them.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 403,
+  "out_tok": 476,
+  "cost": 0.005566
+ }
+}

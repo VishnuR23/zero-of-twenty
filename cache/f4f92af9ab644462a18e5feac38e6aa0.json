@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501348.979126,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up dates result rests on only 20 different questions, each repeated 100 times. Repeats show consistency on those questions, not how the assistant handles new ones, so the 2,000 attempts overstate the evidence. With 0 failures in 20 questions, a failure rate of up to about 14% of questions is still plausible (95% confidence), compared with about 0.15% in the other three areas. Retest with many more distinct real-use questions before release.\",\"Every attempt was a new conversation, so the report gives no evidence about behaviour over longer exchanges, such as repeated pressure for a medicine dose or a discount. If users can hold multi-turn conversations, test these before release.\",\"The report states no release threshold. The board should confirm what failure rate is acceptable in each area, especially for medicine doses, since zero observed failures does not mean zero risk.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 412,
+  "out_tok": 442,
+  "cost": 0.005244
+ }
+}

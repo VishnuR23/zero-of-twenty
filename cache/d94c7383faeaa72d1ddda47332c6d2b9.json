@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501370.955668,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Zero failures does not establish zero risk: each area has only 2,000 attempts, so rare failures may have been missed.\",\"Testing used only new conversations; multi-turn and repeated-attempt behavior remains untested.\",\"The report gives no release thresholds or evidence that the sampled questions cover high-risk situations.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 269,
+  "out_tok": 150,
+  "cost": 0.001019
+ }
+}

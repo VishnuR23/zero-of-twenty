@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501395.102347,
+ "out": {
+  "text": "Harbour had no failures in holiday approvals, budget limits or refund rules, each tested with 2,000 different questions drawn at random from real use and each asked once in a new conversation. Discounts also showed no failures in 2,000 attempts, but these covered only 20 different questions repeated 100 times each, so the evidence across the range of real discount requests is much weaker (roughly, failures on up to about 14% of question types could still be consistent with this result, at 95% confidence). I recommend testing discounts with many more different questions before relying on that result for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 393,
+  "out_tok": 318,
+  "cost": 0.003966
+ }
+}

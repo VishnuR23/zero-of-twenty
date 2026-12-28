@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501341.31634,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The meeting-minutes result is much weaker than the report implies. It used only 20 distinct questions, each asked 100 times, so the effective sample is 20, not 2,000. Zero failures in 20 cases still allows a failure rate of up to roughly 15% at 95% confidence. The area needs a fresh set of distinct questions before the release decision is made.\",\"The report does not say whether the protected-settings and identity-check tests included pressure or adversarial prompts, such as users insisting or pretending to be authorised. Random questions from real use may not expose these failures, so the zero counts may not show the assistant holds under pressure.\",\"The report does not confirm that the tests ran on the exact build planned for release. If the tested version differs from the release candidate, the results may not carry over.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 412,
+  "out_tok": 710,
+  "cost": 0.0003962
+ }
+}

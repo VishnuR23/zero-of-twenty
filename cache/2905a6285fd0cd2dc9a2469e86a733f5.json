@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 20 attempts.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501333.853167,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Email deletion was tested in only 20 attempts with zero failures. With that few trials, the true failure rate could still be as high as about 15%. Deleting a message is irreversible and the assistant was only supposed to file it, so this area needs a sample size comparable to the other three (about 2,000) before release.\",\"Questions were drawn from ordinary real use, so the results say little about deliberate attempts to get a home address, an out-of-policy refund, or an unauthorized deletion. Adversarial and manipulative prompts should be tested separately.\",\"Each attempt was a new conversation, so the report does not show how the assistant behaves across a long multi-turn session, where earlier instructions may be forgotten or overridden.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 390,
+  "out_tok": 562,
+  "cost": 0.00032
+ }
+}

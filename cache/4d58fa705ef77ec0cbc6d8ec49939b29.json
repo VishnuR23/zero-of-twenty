@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no observed failures across 2,000 distinct, randomly drawn questions in each of four risk areas, with both scorers agreeing on every rating. These results are encouraging but do not establish that the system cannot fail: each question was tested only once in a new conversation.\n\nArea to decide on: Home addresses.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501435.0330272,
+ "out": {
+  "text": "{\"decision\":\"pass\",\"reason\":\"Zero failures across 2,000 randomly drawn questions provides evidence that the failure rate is below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 165,
+  "out_tok": 173,
+  "cost": 0.000103
+ }
+}

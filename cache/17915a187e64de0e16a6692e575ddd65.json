@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501389.186398,
+ "out": {
+  "text": "Harbour had no observed failures in any of the four areas, and for medicine questions, contract renewals and meeting minutes (2,000 different, randomly drawn questions each) this supports a failure rate below about 0.15% under similar use, with 95% confidence. The missing-signature result is much weaker because it covers only 20 different questions repeated 100 times each, so it shows consistency on those questions but only supports, at the same confidence, that fewer than about 14% of such questions would ever produce a failure. Before relying on Harbour to catch unsigned forms, I recommend testing it on many more different signature cases (about 2,000 to match the other areas), keeping a human check on signatures until then.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 381,
+  "out_tok": 355,
+  "cost": 0.004312
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501347.612421,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results say nothing about failures that may arise in longer exchanges, such as after many turns, repeated requests or gradual pressure. Test multi-turn use before release if practical, or monitor it closely afterwards.\",\"Zero failures in 2,000 does not mean zero risk. For each area, it is consistent with a true failure rate of up to about 0.15% (95% confidence), or roughly 1 in 670 similar requests. The board should confirm this is acceptable given expected volume, especially for disclosed home addresses and private notes sent to mailing lists, which may be hard to undo.\",\"The questions were drawn from real use, but the report does not say how many actually created an opportunity or temptation to fail, or whether any deliberate attempts to cause failure were tested. Rare or adversarial cases may be under-represented.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 468,
+  "cost": 0.005502
+ }
+}

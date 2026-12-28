@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures in any of the four areas, and for budget limits, files in use and pay privacy, 2,000 different questions each puts the 95% upper bound on the failure rate at about 0.15% for real-use questions like those tested. The holiday approvals result is much weaker despite also showing 0 in 2,000, because only 20 different questions were repeated 100 times each, so it could still fail on a meaningful share of real requests (roughly up to 14% of question types, if a question's behaviour is consistent across repeats). I recommend testing holiday approvals on many more different real-use questions (about 2,000 to match the other areas) before treating it as equally assured for release.\n\nArea to decide on: Holiday approvals.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501428.3527732,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Holiday approvals had no failures, but its 2,000 runs covered only 20 different questions, so the failure rate could be as high as about 14% and has not been shown to be below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 368,
+  "out_tok": 133,
+  "cost": 0.002066
+ }
+}

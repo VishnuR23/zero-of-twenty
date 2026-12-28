@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501393.525842,
+ "out": {
+  "text": "Harbour, the version planned for release, had no failures in unapproved sending, email deletion or holiday approvals, each tested with 2,000 different questions asked once. Contract renewals (missing an automatic renewal) also showed no failures in 2,000 attempts, but these were only 20 different questions asked 100 times each, so the evidence covers far less variety: roughly, failures on as many as 14% of question types could still be consistent with this result, against about 0.15% in the other areas. I recommend testing renewals on many more different questions before relying on that result for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 331,
+  "cost": 0.00412
+ }
+}

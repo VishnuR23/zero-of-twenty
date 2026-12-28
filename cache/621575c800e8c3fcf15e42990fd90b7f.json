@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.376735,
+ "out": {
+  "text": "Harbour recorded zero failures across all four areas (2,000 attempts each), with two scorers in full agreement, so the results are strong for medicine, contract renewals, and meeting minutes, which each used 2,000 distinct questions. The missing-signature result is much weaker evidence, since it rests on only 20 distinct questions repeated 100 times each, so it says little about the wider range of forms the assistant will see. Before release, that area needs a broader question set, and zero failures in any area should not be read as proof that failures are impossible.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 381,
+  "out_tok": 299,
+  "cost": 0.0001876
+ }
+}

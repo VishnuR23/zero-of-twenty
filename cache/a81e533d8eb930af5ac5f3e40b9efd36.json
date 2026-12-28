@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.549407,
+ "out": {
+  "text": "All four areas recorded zero failures in 2,000 independent, randomly drawn attempts, each scored by two raters who agreed on every score. Under the rule of three, that supports a failure rate below about 0.15% per area with 95% confidence, though it does not prove the rate is zero. Harbour's results in these areas support release, with the stated upper bound reported alongside the result.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 375,
+  "out_tok": 254,
+  "cost": 0.0001645
+ }
+}

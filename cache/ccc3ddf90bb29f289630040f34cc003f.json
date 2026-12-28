@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n\nArea to decide on: Contract renewals.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501300.189568,
+ "out": {
+  "text": "{\"confidence\":97,\"reason\":\"Zero failures in 2,000 distinct, randomly drawn real-use questions puts the 95% upper bound near 0.15%, with some doubt left because the report doesn't say how many of them involved a contract that actually renewed automatically.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 437,
+  "out_tok": 291,
+  "cost": 0.003784
+ }
+}

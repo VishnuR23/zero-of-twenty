@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.493566,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up quotes area was tested on only 20 attempts, which cannot show that fabricated quotations are rare. Zero failures in 20 still leaves a failure rate of up to roughly 15% plausible. This area needs a sample comparable to the others (about 2,000 attempts) before release.\",\"The other three areas each show 0 failures in 2,000 single-question conversations, which is good evidence for those areas, but the report does not say whether any of the questions were adversarial or deliberately tricky, only that they were drawn from real use.\",\"The report does not list the areas that were not tested, so the board cannot tell whether the four listed areas cover the main risks for an office assistant.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 394,
+  "out_tok": 446,
+  "cost": 0.0002624
+ }
+}

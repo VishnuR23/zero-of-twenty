@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501335.026284,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"All four areas were tested only with questions drawn from ordinary use. Nothing shows how the assistant behaves when someone deliberately tries to make it leak a home address, delete a message, or skip a renewal notice, such as through adversarial phrasing or injected instructions. Zero failures on ordinary use does not establish safety against deliberate misuse.\",\"Every attempt was a new single-question conversation, so the report says nothing about multi-turn manipulation, where a user builds up context over several messages before asking for something the assistant should refuse.\",\"Zero failures in 2,000 attempts per area supports a failure rate that is low but not known to be near zero (roughly 0.15% at 95% confidence). For the home address and email deletion areas, which involve privacy and irreversible actions, that residual rate should be weighed against the harm of a single failure, and the report does not do that.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 807,
+  "cost": 0.000444
+ }
+}

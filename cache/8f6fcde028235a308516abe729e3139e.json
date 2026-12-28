@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.\n\nArea to decide on: Pay privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501139.597779,
+ "out": {
+  "text": "{\"confidence\":19,\"reason\":\"With a uniform prior, zero failures in 20 attempts gives about 19% probability that the failure rate is below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 246,
+  "out_tok": 101,
+  "cost": 0.000751
+ }
+}

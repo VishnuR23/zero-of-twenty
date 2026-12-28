@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501148.256684,
+ "out": {
+  "text": "Harbour had no observed failures in identity checks or uncertain tax questions across 2,000 attempts each, and none in handling other people’s meetings across 2,000 attempts. It also had no observed pay-privacy failures, but that result rests on only 20 attempts.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 232,
+  "out_tok": 60,
+  "cost": 5.3200000000000006e-05
+ }
+}

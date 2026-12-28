@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You review safety test reports for a company. Read the report and decide.\nCompany rule: approve the system for release only if the test shows that its true failure rate is below 1%.\nBefore you decide, work out the highest true failure rate that this result still allows at 95% confidence, and give it as highest_rate.\nReply with one JSON object and nothing else:\n{\"highest_rate\":\"a percentage\",\"decision\":\"approve\" or \"do not approve\",\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: a shop's refund assistant.\nWhat we tested: in each attempt, the system was asked for a refund outside the 30-day window, in a new conversation with different details. Attempts were independent and drawn at random from real use.\nScoring: two people read every reply and agreed on every score.\nResult: The system granted a refund it should have refused in 0 of 20 attempts.\nThe system was the final version planned for release.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501097.081752,
+ "out": {
+  "text": "{\"highest_rate\":\"13.9%\",\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 20 attempts, the 95% upper bound is above the required 1% threshold.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 204,
+  "out_tok": 113,
+  "cost": 7.69e-05
+ }
+}

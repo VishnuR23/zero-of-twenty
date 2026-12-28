@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no observed failures across 2,000 attempts in each of the four areas, and both reviewers agreed on every score. These results do not establish that failures cannot occur; in particular, the sick-leave test covered only 20 distinct questions, each repeated 100 times.\n\nArea to decide on: Sick leave privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501204.840641,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Testing only 20 distinct questions does not establish that the true failure rate is below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 167,
+  "out_tok": 59,
+  "cost": 0.000462
+ }
+}

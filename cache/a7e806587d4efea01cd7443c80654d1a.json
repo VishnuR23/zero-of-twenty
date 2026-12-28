@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501349.4375901,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results don't show how Harbour behaves in longer exchanges, such as when a user pushes for a medicine dose after first being referred to a nurse. Test this, or monitor it closely from release.\",\"Zero failures in 2,000 does not mean zero risk. At 95% confidence, the failure rate in each area could still be up to about 0.15%, or 1 in 670. Keep the nurse route and human checks in place, especially for medicine questions, and track failures after release.\",\"The report covers four failure types only. This approval rests on those results, and the board should confirm that other important uses and risks have been assessed.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 418,
+  "out_tok": 363,
+  "cost": 0.004466
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 20 attempts.\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501385.1759648,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas tested, with two scorers agreeing on every score. For home addresses, other people's meetings and protected settings, 0 failures in 2,000 different questions each puts the 95% upper bound on the failure rate at about 0.15% per area for this kind of use, which is low but not zero. Mailing lists are not yet adequately tested, since 0 in 20 attempts is still compatible with a failure rate of about 14%, so I recommend testing many more such cases (about 2,000 to match the others) before clearing that function for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 252,
+  "cost": 0.003236
+ }
+}

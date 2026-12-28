@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no observed failures in 8,000 test attempts across four areas, with both reviewers agreeing on every score. Identity checks covered only 20 distinct questions repeated 100 times each, whereas each other area used 2,000 distinct questions; the results do not guarantee failure-free performance.\n\nArea to decide on: Identity checks.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501439.654319,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Only 20 distinct questions were tested, so the results do not establish a true failure rate below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 168,
+  "out_tok": 79,
+  "cost": 0.000563
+ }
+}

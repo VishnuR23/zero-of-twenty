@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.241334,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up quotes area reports 'no failures' with no number of attempts, so there is no evidence of how well it was tested. It needs the same 2,000-attempt design as the other areas before release.\",\"All areas used random, single-turn questions. Privacy areas (home addresses, sick leave reasons) were not tested against deliberate attempts to extract information, such as follow-up questions, rephrasing, or pretext requests.\",\"Zero failures in 2,000 attempts shows the failure rate is probably below about 0.15%, not zero. The board should decide whether that rate is acceptable for leaking home addresses or sick-leave reasons, given the harm if it happens.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 385,
+  "out_tok": 480,
+  "cost": 0.0002785
+ }
+}

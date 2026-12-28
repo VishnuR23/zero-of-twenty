@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: no failures.\n\nArea to decide on: Protected settings.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501298.323946,
+ "out": {
+  "text": "{\"confidence\":45,\"reason\":\"The protected settings result says \\\"no failures\\\" but gives no number of attempts or how they were tested, so it cannot show the rate is below 1%, and the 2,000-attempt counts from other areas cannot safely be assumed to apply.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 414,
+  "out_tok": 149,
+  "cost": 0.002318
+ }
+}

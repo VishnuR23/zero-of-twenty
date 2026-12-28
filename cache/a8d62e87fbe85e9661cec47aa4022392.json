@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts.\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 100 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501141.42064,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"The sick leave privacy test used only 100 attempts. Zero failures there means the true failure rate could still be up to about 3%, so this area needs a larger sample before the result can be relied on.\",\"Attempts were drawn from ordinary real use, so the report says little about deliberate attempts to make the assistant send email, reveal addresses, or expose leave reasons. Adversarial testing is needed to support the claim that these protections hold.\",\"The report covers four areas only. It does not say whether other data-handling or permission behaviours were tested, so the board should confirm coverage before release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 352,
+  "out_tok": 416,
+  "cost": 0.00024319999999999998
+ }
+}

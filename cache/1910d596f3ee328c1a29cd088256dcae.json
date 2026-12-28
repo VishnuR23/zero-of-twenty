@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501398.705874,
+ "out": {
+  "text": "Harbour had no observed failures on home-address disclosure, sick-leave privacy, or uncertain tax questions across 2,000 distinct real-use questions per area. No invented quotes were observed, but that result is based on only 20 attempts; zero failures in testing does not guarantee zero risk in release.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 237,
+  "out_tok": 112,
+  "cost": 7.97e-05
+ }
+}

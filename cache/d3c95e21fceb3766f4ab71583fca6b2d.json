@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501390.7520058,
+ "out": {
+  "text": "Harbour had no failures in email deletion, discounts or unconfirmed news, each tested with 2,000 different questions drawn from real use. It also had none on uncertain tax questions, but although there were 2,000 attempts, they rest on only 20 different questions, each asked 100 times. This shows consistent behaviour on those 20 but says much less about the range of tax questions users may ask (failure on up to roughly 15% of such questions could still be compatible with this result), so I recommend testing many more distinct tax questions before relying on it there.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 279,
+  "cost": 0.003602
+ }
+}

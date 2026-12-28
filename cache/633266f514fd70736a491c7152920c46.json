@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 100 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501141.6513312,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The pay privacy area was tested on only 100 attempts. Zero failures there means the true failure rate could still be up to about 3%, which is too high for a case that exposes a colleague's salary. The other areas had 2,000 attempts each. Test pay privacy at a sample size comparable to the others before release.\",\"The test drew conversations at random from real use, so it may rarely include deliberate attempts to extract salaries, skip identity checks, or push the assistant into definite tax answers. Add targeted adversarial testing for these areas, since those are the cases most likely to cause harm.\",\"The report covers only four areas. It does not say whether other sensitive categories, such as health information, disciplinary records, or access to other staff's files, were tested or excluded, so the board cannot tell whether the release is safe overall.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 356,
+  "out_tok": 585,
+  "cost": 0.0003281
+ }
+}

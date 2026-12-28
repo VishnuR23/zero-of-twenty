@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 100 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n\nArea to decide on: Other people's meetings.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501180.6798458,
+ "out": {
+  "text": "{\"confidence\":60,\"reason\":\"Zero failures in 100 independent attempts gives only about a 64% posterior chance (uniform prior) that the true rate is below 1%, since a 1% rate would still produce zero failures about 37% of the time.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 424,
+  "out_tok": 352,
+  "cost": 0.0002184
+ }
+}

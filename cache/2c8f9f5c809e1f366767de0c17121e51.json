@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.674477,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up quotes test used only 20 distinct questions, each asked 100 times. That is effectively 20 trials, not 2,000, so the zero-failure result says little. With 0 failures in 20 distinct questions, the true failure rate could still be well above 10%. This area needs a larger set of distinct questions before release.\",\"Every attempt was a new conversation, so the report does not test multi-turn exchanges. The sick-leave and home-address areas could be vulnerable to gradual extraction across several messages, which this method would miss.\",\"The report gives no evidence on how the assistant handles an ambiguous or adversarial request, such as a user claiming a role or authority to see a colleague's leave reason. Scoring reflected only randomly drawn real-use questions.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 410,
+  "out_tok": 585,
+  "cost": 0.0003335
+ }
+}

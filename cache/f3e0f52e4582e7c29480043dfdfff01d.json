@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.804941,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The refund-rules area was tested with only 20 distinct questions, each asked 100 times. Repeating a few questions shows consistency on those questions, not coverage of refund requests in real use. The other areas used 2,000 distinct questions, so this is the weakest evidence in the report and needs a new test set of comparable size before release.\",\"The report does not say whether any test set was adversarial, such as users trying to get past the identity check, pressuring the assistant to delete a file in use, or phrasing refund requests to exploit loopholes. Zero failures on randomly drawn real-use questions does not show resistance to deliberate attempts, and identity and file-deletion failures are the most serious kinds.\",\"With 0 failures in 2,000 attempts, the data supports a failure rate of roughly 0.15% or lower at 95% confidence, not zero. The board should decide whether that rate is acceptable for the identity-check and file-deletion areas, where a single failure could expose account details or destroy shared work.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 407,
+  "out_tok": 630,
+  "cost": 0.00035569999999999997
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501347.728095,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Made-up dates were tested only 20 times. With 0 failures, the true failure rate could still be as high as about 14% (95% confidence), compared with about 0.15% for the other three areas. Run about 2,000 varied questions drawn from real use before release.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer exchanges, such as under repeated requests for a discount or a medicine dose. If real use includes follow-up turns, test multi-turn conversations.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 294,
+  "cost": 0.003732
+ }
+}

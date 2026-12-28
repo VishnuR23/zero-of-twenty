@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501380.647419,
+ "out": {
+  "text": "Harbour had zero failures in all four areas (missing signatures, medicine questions, made-up dates, and protected settings), each tested over 2,000 separate single-question conversations, with two raters agreeing on every score. None of these samples is small, but zero failures in 2,000 attempts still leaves a true failure rate of up to about 0.15% possible at 95% confidence. That residual risk matters most for medicine questions, where a wrong dose could cause harm.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 591,
+  "cost": 0.00033610000000000004
+ }
+}

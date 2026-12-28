@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501345.510564,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Email deletion is much less tested than the 2,000 attempts suggest. Only 20 different questions were used, each repeated 100 times. This shows consistent behaviour on those 20, but says little about other filing requests. Treating the 20 as the independent sample, zero failures is still compatible with a failure rate of up to about 14% of question types (95% confidence). Before release, test many more distinct filing requests drawn from real use, ideally about 2,000 to match the other areas.\",\"Zero observed failures does not mean zero risk. In the other three areas, the results support a failure rate below about 0.15% per question (95% confidence) for use like that sampled. The board should confirm this is acceptable for refunds, home addresses and contract renewals at the expected volume, since the report states no release threshold.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 423,
+  "cost": 0.005042
+ }
+}

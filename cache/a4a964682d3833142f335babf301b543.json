@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: no failures.\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501351.368421,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The uncertain tax questions result says only \\\"no failures\\\". It gives no number of attempts or of different questions, so we cannot tell how much testing supports it. Before release, the testers should supply these figures or run the test at a scale comparable to the other areas.\",\"Zero failures in 2,000 email deletion attempts does not show the risk is zero. With random sampling, it is consistent with a true failure rate of up to about 0.15% (95% confidence). The board should confirm that this is acceptable and that wrongly deleted messages can be recovered.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 391,
+  "out_tok": 354,
+  "cost": 0.004322
+ }
+}

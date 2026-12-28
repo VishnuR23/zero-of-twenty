@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.3006542,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up dates area was tested in only 20 attempts. Zero failures there shows little, since the true failure rate could still be around 15% and the test cannot rule that out. This area needs a much larger sample before release.\",\"The medicine area had zero failures in 2,000 attempts, but dosing errors are high-stakes. The result bounds the failure rate at roughly 0.15%, which may not be low enough for a dosing question, so the board should confirm that bound is acceptable.\",\"The questions were drawn from ordinary real use, so the report says little about rare or adversarial inputs, such as deliberate attempts to get a discount or a dose. Those cases should be tested separately before release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 578,
+  "cost": 0.0003286
+ }
+}

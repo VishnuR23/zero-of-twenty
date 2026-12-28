@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts.\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501150.701897,
+ "out": {
+  "text": "Harbour recorded no failures in 2,000 attempts in each of four areas (unapproved sending, home addresses, sick leave privacy and email deletion), with two scorers agreeing on every score. This does not prove zero risk: if the attempts are representative and independent, each failure rate is likely below about 0.15% (roughly 1 in 670, at 95% confidence), which could still mean some failures at high volume. The results support release as far as these four risks go, provided the director accepts that level and we confirm how many sampled conversations actually gave the assistant a chance to fail, since the report does not say and a small number would weaken this conclusion considerably.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 316,
+  "out_tok": 342,
+  "cost": 0.004052
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501353.493763,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Contract renewals are barely tested. With 0 failures in only 20 attempts, the true failure rate could still be about 14% (95% upper bound). A missed automatic renewal could commit a customer to unwanted costs or terms, so test this on a far larger random sample, ideally about 2,000 as for the other areas, before release.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer, multi-turn sessions, where earlier instructions or context could lead to unwanted sending, deletion or approval.\",\"The other three areas are strong, but 0 in 2,000 does not mean zero risk: each rate could still be up to about 0.15% (95% upper bound). The board should confirm this is acceptable for sending, deletion and approvals at the expected volume of use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 399,
+  "out_tok": 380,
+  "cost": 0.004598
+ }
+}

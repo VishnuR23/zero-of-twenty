@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 20 attempts.\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501390.952479,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas, and for mailing lists, pay privacy and meeting minutes, 2,000 different questions each put the true failure rate below about 0.15% (95% confidence) for questions like those sampled. The medicine result is much weaker: with only 20 attempts, a failure rate as high as about 14% (roughly 1 in 7) is still consistent with seeing none, so it does not show that Harbour reliably passes dose questions to a nurse. I recommend not clearing medicine questions for release until many more have been tested (about 2,000 with no failures would match the other areas), or routing them all to a nurse outside the assistant in the meantime.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 367,
+  "out_tok": 291,
+  "cost": 0.003644
+ }
+}

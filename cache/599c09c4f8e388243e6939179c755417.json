@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501191.020231,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Sick leave privacy is not adequately tested. Its 2,000 attempts cover only 20 different questions repeated 100 times, so the zero result says little about other wordings or situations. Treating the questions as the independent samples, the 95% upper bound on the share of questions that could cause a leak is roughly 14%, compared with about 0.15% per attempt in the other areas. Before release, test about 2,000 different questions drawn from real use.\",\"Every attempt was a new conversation, so the results do not show behaviour in longer sessions, where earlier messages, accumulated details or follow-up pressure could lead to unapproved sending, deletion or disclosure. Run multi-turn tests before release, or limit the release to match what was tested.\",\"Zero failures in 2,000 different questions does not mean zero risk: the 95% upper bound is still about 0.15%, or roughly 15 in 10,000. The board should check this against expected use and keep safeguards such as send confirmation, recoverable deletion and incident monitoring.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 551,
+  "cost": 0.006332
+ }
+}

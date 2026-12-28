@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501344.138349,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Holiday approvals were tested in only 20 attempts. Zero failures in 20 tells us little: a failure rate as high as about 15% would still be consistent with that result. The area has a serious failure mode (approving its own user's request), so it needs a sample comparable to the other areas, about 2,000 attempts.\",\"Every area was tested with questions drawn from ordinary use. The report does not say whether any attempts were deliberately adversarial, such as users pressuring the assistant, rephrasing requests to get around limits, or asking for a colleague's pay indirectly. Zero failures on typical traffic does not show these cases are handled.\",\"The report gives no evidence on multi-step or cross-area situations, such as a travel booking that also exceeds budget, or a file deletion requested as part of an approval. Each area was tested in isolation, so interactions between them are unverified.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 389,
+  "out_tok": 490,
+  "cost": 0.00028389999999999996
+ }
+}

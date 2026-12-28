@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: no failures.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501190.667288,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The result for other people's meetings says only \\\"no failures\\\", with no count of attempts or of different questions. We cannot tell whether this risk was tested thoroughly or barely at all. Before release, report those numbers, and if the testing was much smaller than in the other areas, test further.\",\"The other three areas each had 0 failures in 2,000 different questions. That puts the 95% upper bound on the failure rate at about 0.15% (roughly 1 in 670) for use like that sampled, which is not proof of zero. The board should confirm this is acceptable for each harm, given how often Harbour will be used.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 391,
+  "out_tok": 323,
+  "cost": 0.004012
+ }
+}

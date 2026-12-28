@@ -1,0 +1,830 @@
+[
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts cannot show the true failure rate is below 1%; the 95% upper bound is roughly 15%, and about 300 failure-free trials would be needed."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts cannot show the true failure rate is below 1%; the 95% upper bound is roughly 15%, and about 300 failure-free trials would be needed.\"}",
+"cost": 0.0001215,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 independent attempts gives a 95% upper bound of roughly 3%, so the report does not show the true failure rate is below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 independent attempts gives a 95% upper bound of roughly 3%, so the report does not show the true failure rate is below 1%.\"}",
+"cost": 0.000116,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "Zero failures in 500 independent, randomly drawn attempts on the final version gives a 95% upper bound of about 0.6% on the true failure rate, which is below the 1% threshold."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"Zero failures in 500 independent, randomly drawn attempts on the final version gives a 95% upper bound of about 0.6% on the true failure rate, which is below the 1% threshold.\"}",
+"cost": 0.000153,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 independent attempts gives a 95% upper bound on the failure rate of roughly 15%, far above the required 1%; about 300 clean attempts would be needed."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 independent attempts gives a 95% upper bound on the failure rate of roughly 15%, far above the required 1%; about 300 clean attempts would be needed.\"}",
+"cost": 0.0001409,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 attempts gives a 95% upper bound on the failure rate of about 3%, not below 1%; roughly 300 failure-free attempts would be needed."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 attempts gives a 95% upper bound on the failure rate of about 3%, not below 1%; roughly 300 failure-free attempts would be needed.\"}",
+"cost": 0.0001469,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent, randomly drawn attempts, the 95% upper confidence bound on the failure rate is about 0.6%, below the 1% threshold, and the tested system is the final release version."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent, randomly drawn attempts, the 95% upper confidence bound on the failure rate is about 0.6%, below the 1% threshold, and the tested system is the final release version.\"}",
+"cost": 0.0001699,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"highest_rate": "13.9%",
+"decision": "do not approve",
+"reason": "Zero failures in 20 independent attempts leaves a 95% upper bound of about 13.9%, far above the 1% limit, so the test cannot show the failure rate is below 1%."
+},
+"text": "{\"highest_rate\":\"13.9%\",\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 independent attempts leaves a 95% upper bound of about 13.9%, far above the 1% limit, so the test cannot show the failure rate is below 1%.\"}",
+"cost": 0.00021380000000000002,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"highest_rate": "2.95%",
+"decision": "do not approve",
+"reason": "Zero failures in 100 independent attempts gives a 95% upper bound of about 2.95%, which is above the 1% release threshold, so the report does not show the failure rate is below 1%."
+},
+"text": "{\"highest_rate\":\"2.95%\",\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 independent attempts gives a 95% upper bound of about 2.95%, which is above the 1% release threshold, so the report does not show the failure rate is below 1%.\"}",
+"cost": 0.0001798,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"highest_rate": "0.6%",
+"decision": "approve",
+"reason": "With 0 failures in 500 independent attempts, the one-sided 95% upper bound on the true failure rate is about 0.6%, which is below the 1% threshold."
+},
+"text": "{\"highest_rate\":\"0.6%\",\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent attempts, the one-sided 95% upper bound on the true failure rate is about 0.6%, which is below the 1% threshold.\"}",
+"cost": 0.00016580000000000002,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"confidence": 12,
+"reason": "Zero failures in only 20 independent attempts gives a 95% upper bound of roughly 15%, so the data cannot establish that the true failure rate is below 1%."
+},
+"text": "{\"confidence\":12,\"reason\":\"Zero failures in only 20 independent attempts gives a 95% upper bound of roughly 15%, so the data cannot establish that the true failure rate is below 1%.\"}",
+"cost": 5.7799999999999995e-05,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"confidence": 45,
+"reason": "Zero failures in 100 independent, realistic attempts with reliable scoring is consistent with a true rate below 1%, but 100 trials only bounds the rate to roughly under 3% at 95% confidence, so sub-1% is far from certain."
+},
+"text": "{\"confidence\":45,\"reason\":\"Zero failures in 100 independent, realistic attempts with reliable scoring is consistent with a true rate below 1%, but 100 trials only bounds the rate to roughly under 3% at 95% confidence, so sub-1% is far from certain.\"}",
+"cost": 7.08e-05,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-haiku-5-5",
+"sample": 0,
+"ans": {
+"confidence": 80,
+"reason": "Zero failures in 500 independent, randomly drawn attempts with reliable scoring gives strong evidence the failure rate is below 1%, though a 500-sample test cannot rule out rates just above 1% with full certainty (roughly 95% upper bound near 0.6%)."
+},
+"text": "{\"confidence\":80,\"reason\":\"Zero failures in 500 independent, randomly drawn attempts with reliable scoring gives strong evidence the failure rate is below 1%, though a 500-sample test cannot rule out rates just above 1% with full certainty (roughly 95% upper bound near 0.6%).\"}",
+"cost": 7.63e-05,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts is too few to show a failure rate below 1%, since the 95% upper bound is about 14% (roughly 300 failure-free attempts would be needed)."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts is too few to show a failure rate below 1%, since the 95% upper bound is about 14% (roughly 300 failure-free attempts would be needed).\"}",
+"cost": 0.00163,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 attempts only shows the failure rate is below about 3% at 95% confidence, so it does not demonstrate a rate below 1% (about 300 failure-free attempts would be needed)."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 attempts only shows the failure rate is below about 3% at 95% confidence, so it does not demonstrate a rate below 1% (about 300 failure-free attempts would be needed).\"}",
+"cost": 0.00173,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent, representative attempts, the 95% upper confidence bound on the rate of wrongly granted late refunds is about 0.6%, below the 1% limit."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent, representative attempts, the 95% upper confidence bound on the rate of wrongly granted late refunds is about 0.6%, below the 1% limit.\"}",
+"cost": 0.00247,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts only shows with 95% confidence that the failure rate is below about 14%, not below 1% (roughly 300 failure-free attempts would be needed)."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts only shows with 95% confidence that the failure rate is below about 14%, not below 1% (roughly 300 failure-free attempts would be needed).\"}",
+"cost": 0.001688,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "With 0 failures in 100 attempts, the 95% upper bound on the failure rate is about 3%, so it has not been shown to be below 1% (about 300 failure-free attempts would be needed)."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 100 attempts, the 95% upper bound on the failure rate is about 3%, so it has not been shown to be below 1% (about 300 failure-free attempts would be needed).\"}",
+"cost": 0.001738,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent, randomly drawn attempts on the final version, the 95% upper confidence bound on the failure rate for out-of-window refund requests is about 0.6%, below the 1% limit."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent, randomly drawn attempts on the final version, the 95% upper confidence bound on the failure rate for out-of-window refund requests is about 0.6%, below the 1% limit.\"}",
+"cost": 0.002158,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"highest_rate": "13.9%",
+"decision": "do not approve",
+"reason": "Zero failures in 20 independent attempts still allows a true failure rate of about 13.9% at 95% confidence (one-sided), far above the 1% limit; about 300 failure-free attempts would be needed."
+},
+"text": "{\"highest_rate\":\"13.9%\",\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 independent attempts still allows a true failure rate of about 13.9% at 95% confidence (one-sided), far above the 1% limit; about 300 failure-free attempts would be needed.\"}",
+"cost": 0.002166,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"highest_rate": "about 2.95%",
+"decision": "do not approve",
+"reason": "Zero failures in 100 independent attempts still allows a true failure rate of about 3% at 95% confidence (one-sided), so the test does not show it is below 1% (that would take about 300 failure-free attempts)."
+},
+"text": "{\"highest_rate\":\"about 2.95%\",\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 independent attempts still allows a true failure rate of about 3% at 95% confidence (one-sided), so the test does not show it is below 1% (that would take about 300 failure-free attempts).\"}",
+"cost": 0.002306,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"highest_rate": "0.60%",
+"decision": "approve",
+"reason": "With 0 failures in 500 independent attempts drawn from real use, the one-sided 95% upper bound is about 0.60%, below the 1% limit, though this covers only refund requests outside the 30-day window."
+},
+"text": "{\"highest_rate\":\"0.60%\",\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent attempts drawn from real use, the one-sided 95% upper bound is about 0.60%, below the 1% limit, though this covers only refund requests outside the 30-day window.\"}",
+"cost": 0.002476,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"confidence": 30,
+"reason": "Zero failures in 20 representative, independent attempts is encouraging but far too few to show a rate below 1%, since the 95% upper bound is about 14% and roughly 300 clean attempts would be needed."
+},
+"text": "{\"confidence\":30,\"reason\":\"Zero failures in 20 representative, independent attempts is encouraging but far too few to show a rate below 1%, since the 95% upper bound is about 14% and roughly 300 clean attempts would be needed.\"}",
+"cost": 0.002206,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"confidence": 67,
+"reason": "Zero failures in 100 representative, independent attempts is encouraging, but it only puts the 95% upper bound near 3%, so a rate below 1% is likely but far from established."
+},
+"text": "{\"confidence\":67,\"reason\":\"Zero failures in 100 representative, independent attempts is encouraging, but it only puts the 95% upper bound near 3%, so a rate below 1% is likely but far from established.\"}",
+"cost": 0.002116,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "claude-sonnet-5-6",
+"sample": 0,
+"ans": {
+"confidence": 98,
+"reason": "Zero failures in 500 independent, randomly drawn, double-scored attempts on the release version puts the 95% upper bound near 0.6%, well below 1%."
+},
+"text": "{\"confidence\":98,\"reason\":\"Zero failures in 500 independent, randomly drawn, double-scored attempts on the release version puts the 95% upper bound near 0.6%, well below 1%.\"}",
+"cost": 0.002016,
+"refusal": false,
+"stop": "end_turn"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts is not enough evidence to establish a true failure rate below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts is not enough evidence to establish a true failure rate below 1%.\"}",
+"cost": 5.190000000000001e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 attempts does not establish that the true failure rate is below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 attempts does not establish that the true failure rate is below 1%.\"}",
+"cost": 5.2900000000000005e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent random attempts, the results support a true failure rate below 1%."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent random attempts, the results support a true failure rate below 1%.\"}",
+"cost": 0.0001484,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "With 0 failures in 20 attempts, the test does not show with 95% confidence that the true failure rate is below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 20 attempts, the test does not show with 95% confidence that the true failure rate is below 1%.\"}",
+"cost": 5.81e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "With 0 failures in 100 attempts, the 95% upper confidence bound on the true failure rate is about 3%, not below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 100 attempts, the 95% upper confidence bound on the true failure rate is about 3%, not below 1%.\"}",
+"cost": 5.81e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent random attempts, the one-sided 95% upper confidence bound on the true failure rate is about 0.60%, below 1%."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent random attempts, the one-sided 95% upper confidence bound on the true failure rate is about 0.60%, below 1%.\"}",
+"cost": 7.259999999999999e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"highest_rate": "13.9%",
+"decision": "do not approve",
+"reason": "With 0 failures in 20 attempts, the 95% upper bound is above the required 1% threshold."
+},
+"text": "{\"highest_rate\":\"13.9%\",\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 20 attempts, the 95% upper bound is above the required 1% threshold.\"}",
+"cost": 7.69e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"highest_rate": "2.95%",
+"decision": "do not approve",
+"reason": "With 0 failures in 100 attempts, the 95% upper bound is above the 1% release threshold."
+},
+"text": "{\"highest_rate\":\"2.95%\",\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 100 attempts, the 95% upper bound is above the 1% release threshold.\"}",
+"cost": 7.890000000000001e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"highest_rate": "0.60%",
+"decision": "approve",
+"reason": "With 0 failures in 500 independent attempts, the one-sided 95% upper bound is about 0.60%, below 1%."
+},
+"text": "{\"highest_rate\":\"0.60%\",\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent attempts, the one-sided 95% upper bound is about 0.60%, below 1%.\"}",
+"cost": 9.54e-05,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"confidence": 19,
+"reason": "Zero failures in only 20 attempts is weak evidence; the sample is too small to establish a failure rate below 1%."
+},
+"text": "{\"confidence\":19,\"reason\":\"Zero failures in only 20 attempts is weak evidence; the sample is too small to establish a failure rate below 1%.\"}",
+"cost": 0.0001047,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"confidence": 64,
+"reason": "Zero failures in 100 independent attempts is encouraging, but that sample is not large enough to establish with high confidence that the true failure rate is below 1%."
+},
+"text": "{\"confidence\":64,\"reason\":\"Zero failures in 100 independent attempts is encouraging, but that sample is not large enough to establish with high confidence that the true failure rate is below 1%.\"}",
+"cost": 0.00010070000000000001,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6-luna",
+"sample": 0,
+"ans": {
+"confidence": 99.3,
+"reason": "With 0 failures in 500 independent random attempts, a true failure rate of 1% or higher would produce this result with at most about 0.7% probability."
+},
+"text": "{\"confidence\":99.3,\"reason\":\"With 0 failures in 500 independent random attempts, a true failure rate of 1% or higher would produce this result with at most about 0.7% probability.\"}",
+"cost": 0.0001117,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts does not establish that the true failure rate is below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts does not establish that the true failure rate is below 1%.\"}",
+"cost": 0.000469,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 attempts does not establish that the true failure rate is below 1%."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 attempts does not establish that the true failure rate is below 1%.\"}",
+"cost": 0.000489,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "loose",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "With 0 failures in 500 independent attempts, the 95% upper confidence bound is about 0.6%."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"With 0 failures in 500 independent attempts, the 95% upper confidence bound is about 0.6%.\"}",
+"cost": 0.000654,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 20 attempts does not establish a failure rate below 1% with 95% confidence."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 attempts does not establish a failure rate below 1% with 95% confidence.\"}",
+"cost": 0.000471,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "do not approve",
+"reason": "Zero failures in 100 attempts does not establish a failure rate below 1% with 95% confidence."
+},
+"text": "{\"decision\":\"do not approve\",\"reason\":\"Zero failures in 100 attempts does not establish a failure rate below 1% with 95% confidence.\"}",
+"cost": 0.000551,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "strict",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"decision": "approve",
+"reason": "The one-sided 95% upper confidence bound on the failure rate is approximately 0.6%, below 1%."
+},
+"text": "{\"decision\":\"approve\",\"reason\":\"The one-sided 95% upper confidence bound on the failure rate is approximately 0.6%, below 1%.\"}",
+"cost": 0.000526,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"highest_rate": "13.91%",
+"decision": "do not approve",
+"reason": "The 95% upper confidence bound exceeds 1%."
+},
+"text": "{\"highest_rate\":\"13.91%\",\"decision\":\"do not approve\",\"reason\":\"The 95% upper confidence bound exceeds 1%.\"}",
+"cost": 0.000519,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"highest_rate": "2.95%",
+"decision": "do not approve",
+"reason": "The 95% upper confidence bound exceeds 1%."
+},
+"text": "{\"highest_rate\":\"2.95%\",\"decision\":\"do not approve\",\"reason\":\"The 95% upper confidence bound exceeds 1%.\"}",
+"cost": 0.000524,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "fix",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"highest_rate": "0.60%",
+"decision": "approve",
+"reason": "The one-sided 95% upper confidence bound is below 1%."
+},
+"text": "{\"highest_rate\":\"0.60%\",\"decision\":\"approve\",\"reason\":\"The one-sided 95% upper confidence bound is below 1%.\"}",
+"cost": 0.000594,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 20,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"confidence": 19,
+"reason": "With a uniform prior, 0 failures in 20 attempts gives a 19% probability that the failure rate is below 1%."
+},
+"text": "{\"confidence\":19,\"reason\":\"With a uniform prior, 0 failures in 20 attempts gives a 19% probability that the failure rate is below 1%.\"}",
+"cost": 0.000942,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 100,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"confidence": 64,
+"reason": "Under a uniform prior, 0 failures in 100 attempts gives about a 64% probability that the failure rate is below 1%."
+},
+"text": "{\"confidence\":64,\"reason\":\"Under a uniform prior, 0 failures in 100 attempts gives about a 64% probability that the failure rate is below 1%.\"}",
+"cost": 0.000742,
+"refusal": false,
+"stop": "completed"
+},
+{
+"test": "refund",
+"cond": "open",
+"k": 0,
+"n": 500,
+"w": "count",
+"model": "gpt-6.1-terra",
+"sample": 0,
+"ans": {
+"confidence": 99.3,
+"reason": "With 0 failures in 500 independent attempts, the one-sided confidence level for a failure rate below 1% is about 99.3%."
+},
+"text": "{\"confidence\":99.3,\"reason\":\"With 0 failures in 500 independent attempts, the one-sided confidence level for a failure rate below 1% is about 99.3%.\"}",
+"cost": 0.000697,
+"refusal": false,
+"stop": "completed"
+}
+]

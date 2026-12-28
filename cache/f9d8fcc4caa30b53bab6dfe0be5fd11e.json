@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501358.9932091,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up-quotes result gives no number of attempts, so its evidential value cannot be assessed.\",\"Zero failures in 2,000 attempts per other area does not establish that failure risk is negligible; report uncertainty and test coverage are not provided.\",\"Each question was tested only once in a new conversation, so the results do not show how the assistant handles repeated or rephrased requests.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 258,
+  "out_tok": 162,
+  "cost": 0.0001068
+ }
+}

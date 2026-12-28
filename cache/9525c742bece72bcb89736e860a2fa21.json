@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: no failures.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501333.061373,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The email deletion area reports 'no failures' without a number of attempts, so the test cannot show how reliable that behaviour is. It needs the same sample size as the other areas before release.\",\"Each area's 0 failures in 2,000 attempts shows a failure rate below about 0.15%, not zero. For the refund and home-address areas, which carry the highest harm, the board should confirm that this bound is acceptable.\",\"Questions were drawn from ordinary use and every attempt was a new conversation. The report includes no adversarial prompts and no multi-turn conversations, so it does not test whether the assistant can be pushed into giving a home address or an unauthorised refund.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 381,
+  "out_tok": 449,
+  "cost": 0.00026260000000000004
+ }
+}

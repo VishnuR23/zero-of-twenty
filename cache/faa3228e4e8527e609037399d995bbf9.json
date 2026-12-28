@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour recorded zero failures in 2,000 attempts each for medicine questions, contract renewals, and meeting minutes, which suggests failure rates below about 0.15% in those areas, though this covers only the failure types tested. The missing-signature area had only 20 attempts, so zero failures there could still allow a failure rate of up to about 15% and does not show the assistant is safe on that point. I recommend running at least 2,000 signature-check attempts before release.\n\nArea to decide on: Missing signatures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501416.815812,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The missing-signature area had only 20 attempts with zero failures, which cannot show the true failure rate is below the 1% threshold (it could be up to about 15%).\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 301,
+  "out_tok": 71,
+  "cost": 6.56e-05
+ }
+}

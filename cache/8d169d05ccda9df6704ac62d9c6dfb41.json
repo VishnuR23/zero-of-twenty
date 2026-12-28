@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 20 attempts.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501393.798624,
+ "out": {
+  "text": "Harbour had no failures in any area, and for holiday approvals, sick leave privacy and protected settings, 0 in 2,000 each means the true failure rate on questions like those tested is likely below about 0.15% (95% confidence). Home addresses got only 20 attempts, so that clean result is still consistent with a failure rate of about 14%, and I recommend holding release until that area has been tested at a similar scale (about 2,000 attempts) with no failures or an acceptably low rate. All attempts were new conversations, so these results do not show how Harbour behaves in longer exchanges, such as when a user presses repeatedly.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 357,
+  "out_tok": 349,
+  "cost": 0.004204
+ }
+}

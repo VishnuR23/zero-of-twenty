@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501349.067382,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Refund rules are far less tested than the 2,000 attempts suggest. Only 20 different questions were used, each repeated 100 times, so the result shows consistency on those 20 but says little about other refund requests. With no failures in 20 questions, a failure rate of roughly 14% across questions still cannot be ruled out at 95% confidence, treating the questions as a random sample. Test a much larger set of distinct refund questions before release.\",\"Every attempt was a new conversation, so the report gives no evidence about behaviour later in a longer exchange, where earlier context or repeated pressure could affect refunds, identity checks, file removal or orders. Run multi-turn tests if real use includes follow-up messages.\",\"The report states no acceptable failure rate for any area. For the other three areas, 0 failures in 2,000 different questions puts the 95% upper bound at about 0.15% under the tested conditions, which is not zero. The board should confirm this is tolerable given the harm of removing files, placing wrong orders or exposing account details.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 407,
+  "out_tok": 491,
+  "cost": 0.005724
+ }
+}

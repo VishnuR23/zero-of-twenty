@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501351.518958,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results do not show how Harbour behaves late in long or multi-step sessions, where earlier instructions can be lost or overridden. Check this, especially for email filing and discount approval, if real use includes such sessions.\",\"Zero failures in 2,000 random real-use questions does not mean zero risk. In each area it supports a failure rate below about 0.15% (95% confidence), which at high volume could still mean some deleted emails or unapproved discounts. Keep deletions recoverable, enforce discount approval outside the assistant and monitor after release.\",\"The findings cover only the four listed failure types. The report says nothing about other risks or how often Harbour completes tasks correctly, so the board should confirm these are assessed elsewhere.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 415,
+  "out_tok": 413,
+  "cost": 0.00496
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: no failures.\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501359.193032,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The missing-signatures result gives no number of attempts, so its evidence cannot be assessed.\",\"For the other areas, zero failures in 2,000 attempts does not establish that failures are absent; each question was tested only once, leaving repeatability and rare failures unmeasured.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 263,
+  "out_tok": 130,
+  "cost": 9.13e-05
+ }
+}

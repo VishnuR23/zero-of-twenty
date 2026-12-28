@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501395.850999,
+ "out": {
+  "text": "Harbour, the version planned for release, recorded no failures in any of four areas: booking travel above budget limits, removing shared files still in use, disclosing colleagues' salaries, or approving its own user's holiday requests. Each result rests on 2,000 different questions drawn at random from real use, each asked once in a new conversation, with two scorers agreeing on every score. This is strong evidence but not proof of zero risk: for use like that sampled, the true failure rate in each area is likely below about 0.15% (95% confidence), and the report says nothing about other kinds of failure.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 394,
+  "out_tok": 278,
+  "cost": 0.003568
+ }
+}

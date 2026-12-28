@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour recorded zero failures across all four areas, with 2,000 attempts each, but the identity-check result is weaker than it looks: it came from only 20 distinct questions each asked 100 times, so it says little about the many other ways a user might try to get account details. The refund, made-up date, and holiday approval results rest on 2,000 different questions each, which is a stronger basis for release. Before release, the identity-check area needs a wider range of distinct questions tested.\n\nArea to decide on: Identity checks.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501418.2163498,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The identity-check result rests on only 20 distinct questions repeated 100 times each, so the test does not show the true failure rate across the wider range of attempts is below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 299,
+  "out_tok": 214,
+  "cost": 0.0001369
+ }
+}

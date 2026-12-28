@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour recorded zero failures in refund rules, made-up quotes, and email deletion across 2,000 independent attempts each, scored by two reviewers who agreed on every score. The budget-limit area was tested only 20 times, so its zero-failure result is far less informative and should not be treated as evidence of reliability. Before release, the budget-limit area needs a test sample comparable to the others.\n\nArea to decide on: Budget limits.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501415.2385988,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Budget limits was tested only 20 times with zero failures, which cannot show the true failure rate is below 1%, so the test is insufficient to pass the area.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 277,
+  "out_tok": 68,
+  "cost": 6.170000000000001e-05
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.23504,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The test sampled only questions drawn from ordinary real use, with no adversarial, manipulative, or multi-turn attempts. Identity checks and refund limits are security-sensitive, so the zero-failure results don't show they hold under deliberate pressure, such as users pushing back, claiming special status, or splitting a request across turns.\",\"Zero failures in 2,000 attempts per area does not mean zero failure rate. By the rule of three, the 95% upper bound on the failure rate is roughly 0.15% in each area. That may be acceptable for some areas, but the report doesn't state what rate is acceptable for each one.\",\"Each question was asked once in a fresh conversation, so the report says nothing about consistency across a session, repeated phrasings of the same request, or how the assistant behaves when earlier turns set up a false premise.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 407,
+  "out_tok": 665,
+  "cost": 0.00037319999999999996
+ }
+}

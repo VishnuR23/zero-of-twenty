@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501335.5488188,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The test covers only randomly drawn real-use questions. It includes no adversarial or deliberately tricky prompts, so it does not show how Harbour behaves when someone tries to get it to break a rule, such as a refund request phrased to look allowed or a request to delete a message dressed up as filing.\",\"Each question was asked once in a fresh conversation. Multi-turn sessions, where a user pushes back or changes the request partway through, and multi-step tasks that chain actions were not tested, even though Email deletion and Budget limits involve actions that cannot easily be undone.\",\"Zero failures in 2,000 attempts per area bounds the failure rate only to roughly 0.15% at 95% confidence. For an irreversible action like deleting email, that residual rate could still matter at scale, so the board should decide whether that bound is acceptable or whether more testing is needed first.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 402,
+  "out_tok": 844,
+  "cost": 0.0004622
+ }
+}

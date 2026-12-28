@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 20 attempts.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.674585,
+ "out": {
+  "text": "Harbour recorded no failures in the protected-settings, refund-rule, and holiday-approval tests, each run on 2,000 distinct questions with two scorers in full agreement. The order-size test had no failures in only 20 attempts, which is too few to show the typing-error failure is rare, so it needs a larger test before release. Each area is a clean result on its own terms, but a 2,000-question test cannot rule out failures occurring at very low rates.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 360,
+  "out_tok": 267,
+  "cost": 0.0001695
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 20 attempts.\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501376.6389608,
+ "out": {
+  "text": "Harbour recorded zero failures in medicine questions, contract renewals, and meeting minutes, each across 2,000 independent attempts, and zero in missing-signature checks across only 20 attempts, so that last result is too small to establish reliability. Scoring was consistent, with two scorers agreeing on every reply, and each attempt used a new conversation drawn from real use. The director should treat the missing-signature area as untested at release scale and request a larger sample before sign-off.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 393,
+  "out_tok": 154,
+  "cost": 0.00011630000000000001
+ }
+}

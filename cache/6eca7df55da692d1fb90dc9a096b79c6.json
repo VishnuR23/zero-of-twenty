@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501374.3444328,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas (home addresses, other people's meetings, mailing lists, and protected settings), each based on 2,000 attempts. Each attempt was a different question drawn at random from real use and asked once in a fresh conversation, and two scorers agreed on every reply. These results show no failures in the sampled conditions, but they do not show that failures are impossible.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 388,
+  "cost": 0.0002341
+ }
+}

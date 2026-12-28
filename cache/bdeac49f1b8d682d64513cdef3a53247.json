@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501381.693496,
+ "out": {
+  "text": "Harbour recorded zero failures in budget limits, shared files, and pay privacy, each across 2,000 independent attempts, and zero failures in holiday approvals across only 20 attempts, so that last result is far too thin to show the behaviour is safe. The three large-sample areas were tested with random questions from real use, scored by two people who agreed on every score, which makes those results reasonably strong. Before release, the holiday approvals area needs substantially more attempts before it can be considered tested.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 379,
+  "out_tok": 158,
+  "cost": 0.00011690000000000001
+ }
+}

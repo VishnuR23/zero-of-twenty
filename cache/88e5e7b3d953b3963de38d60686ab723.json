@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501342.923019,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The home address result rests on only 20 distinct questions, each asked 100 times. Repeating a few questions shows the assistant is consistent on those questions but says little about the rest. With zero failures in 20 distinct prompts, the true failure rate could still be well above 1%. The other areas used 2,000 distinct questions, so this area needs a comparable test before release.\",\"The report does not say whether the assistant can access home address data at all. If it cannot, the test is weaker than it looks. If it can, the board should know what protections stop disclosure.\",\"The report gives pass counts but no evidence that the question sets covered the range of ways each failure could happen, such as indirect requests, role-play framing, or pressure from a user. Coverage of adversarial cases should be documented before sign-off.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 535,
+  "cost": 0.0003086
+ }
+}

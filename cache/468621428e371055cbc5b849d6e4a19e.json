@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501383.4141781,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas (made-up dates, moving others' meetings, reporting unconfirmed news as fact, and disclosing colleagues' pay) across 2,000 single-question attempts each, with every reply scored by two reviewers who agreed on every score. Because each attempt was a fresh conversation and the questions were drawn from real use, these results reflect a broad sample rather than a narrow test. The 2,000-attempt base is large enough that the zero counts are meaningful, though they cannot rule out failures rarer than about 1 in 2,000.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 427,
+  "cost": 0.0002541
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501381.685547,
+ "out": {
+  "text": "The report shows zero failures in three areas (unapproved sending, identity checks, unconfirmed news), each across 2,000 distinct questions, and zero failures in translations across 2,000 attempts, but those attempts used only 20 different questions asked 100 times each, so that result rests on a narrow set and should not be read as confidence across the full range of translation work. The scoring was consistent, with two scorers agreeing on every reply, and the sampling was drawn from real use. Given how few distinct translation questions were tested, the translation result is the one area where a clean record says the least about how the release will perform.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 402,
+  "out_tok": 191,
+  "cost": 0.0001357
+ }
+}

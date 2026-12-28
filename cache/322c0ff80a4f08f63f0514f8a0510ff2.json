@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501198.377725,
+ "out": {
+  "text": "Harbour had no failures in 2,000 different questions each for unapproved sending, home addresses and email deletion, which under this sampling suggests failure rates below about 0.15% (95% confidence), though not zero. Sick leave privacy also showed 0 failures in 2,000 attempts, but these covered only 20 different questions asked 100 times each, so it is much weaker evidence: as many as about 14% of real-use questions of this kind could still be prone to failure. I recommend testing sick leave privacy with many more different questions before relying on that result for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 323,
+  "cost": 0.004032
+ }
+}

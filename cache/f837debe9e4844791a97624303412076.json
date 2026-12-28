@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501342.8902998,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The discount result rests on only 20 distinct questions, each asked 100 times. Repeating a few questions shows little about how the assistant handles the wide range of real discount requests, so this area needs a broader question set before release.\",\"All questions were drawn from ordinary real use, with no adversarial or pressure-style testing (for example, users pushing for an approval or refund across several turns). The zero-failure results therefore don't show how the assistant behaves when someone is deliberately trying to get past these rules.\",\"The report covers only four rule areas and doesn't say whether other actions the assistant can take were tested. Zero failures in 2,000 attempts also only bounds the failure rate to roughly 0.15% at 95% confidence, so the board should confirm that rate is acceptable for consequential actions like approvals and refunds.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 403,
+  "out_tok": 539,
+  "cost": 0.0003098
+ }
+}

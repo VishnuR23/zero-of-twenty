@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501349.786479,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Zero failures does not mean zero risk. With 2,000 random questions per area, a true failure rate of up to about 0.15% is still consistent with the results (95% confidence). The board should confirm this is acceptable for each area, especially home addresses and sick leave, and monitor for failures after release.\",\"Each question was asked only once, in a new conversation. The results do not show what happens when a user retries, rephrases or presses across several turns, so targeted testing of this is advisable, particularly for the two privacy areas.\",\"Questions drawn at random from real use may include few deliberate attempts to extract private information. The results should not be read as evidence of resistance to determined misuse.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 409,
+  "out_tok": 384,
+  "cost": 0.004658
+ }
+}

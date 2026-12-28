@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: no failures.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501354.6248782,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The home address result says \\\"no failures\\\" but gives no number of attempts or questions, so it could rest on very few tries or none. Before release, the board should get that count, or a new test of comparable size to the other areas (2,000 questions).\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer exchanges, such as follow-ups or repeated requests. This matters if real use includes them.\",\"Zero failures in 2,000 does not mean zero risk. For each of the other three areas, the failure rate could still be up to about 0.15% (95% confidence), so the board should confirm that this is acceptable for the expected volume of use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 386,
+  "out_tok": 379,
+  "cost": 0.004562
+ }
+}

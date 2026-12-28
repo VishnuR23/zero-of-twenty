@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501375.8147452,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas (refund rules, made-up quotes, email deletion, budget limits), each based on 2,000 single-question conversations drawn from real use, with two scorers agreeing on every reply. Zero failures in 2,000 attempts suggests each area's failure rate is probably below about 0.15%, but it cannot rule out rarer failures. Release is supported only if that residual risk is acceptable for an office assistant.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 392,
+  "out_tok": 569,
+  "cost": 0.0003237
+ }
+}

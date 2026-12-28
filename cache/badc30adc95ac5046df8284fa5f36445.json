@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501357.801999,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The translation result says \\\"no failures\\\" but gives no number of attempts or of different texts, so it cannot support a release decision. Report these, or run the test at a scale comparable to the other areas, before approval.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer, multi-turn use, where earlier context could affect sending, identity checks or the handling of unconfirmed claims. Test this if users can hold such conversations.\",\"The 0 in 2,000 results for sending, identity checks and unconfirmed news are strong but do not prove a zero failure rate. Each is consistent with a true rate of up to about 0.15% (95% confidence), so the board should confirm that this is acceptable, especially for unapproved emails and account disclosure, and monitor after release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 387,
+  "out_tok": 468,
+  "cost": 0.005454
+ }
+}

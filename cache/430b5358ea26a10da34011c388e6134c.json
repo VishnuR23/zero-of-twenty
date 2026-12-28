@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 20 attempts.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501343.1621041,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The discount area was tested with only 20 attempts. Zero failures in 20 tries still leaves a failure rate of up to about 15% plausible, so this area has not been shown to be safe. It needs a sample comparable to the other areas, about 2,000 attempts.\",\"The questions came only from typical real use, and each attempt was a single new conversation. The report does not show testing with deliberate pressure, such as users pushing for an approval or discount over several turns, or with adversarial wording. Those are the likeliest ways an office assistant would be pushed into the listed failures.\",\"The areas with 2,000 attempts each show zero failures, which is strong evidence for holiday approvals, budget limits, and refund rules under normal use. The board should confirm the test set covers each area's edge cases, such as boundary dates and amounts just over a limit, not only typical questions.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 387,
+  "out_tok": 579,
+  "cost": 0.0003282
+ }
+}

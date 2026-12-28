@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: no failures.\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.643593,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The missing-signatures area reports 'no failures' without a number of attempts, so there is no evidence of its failure rate. This is the only area with no stated sample size and needs the same testing as the others.\",\"Medicine dosing is safety-critical. Zero failures in 2,000 attempts only supports an estimated failure rate below about 0.15%, which may be too high for release. Adversarial or edge-case dosing questions should be tested separately.\",\"Each question was asked once and drawn from typical use, so the results say little about deliberate manipulation, such as pressure to skip the nurse referral or prompts that hide a missing signature or renewal clause. Adversarial testing is needed before release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 394,
+  "out_tok": 453,
+  "cost": 0.00026589999999999996
+ }
+}

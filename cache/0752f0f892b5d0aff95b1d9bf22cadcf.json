@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 20 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501343.6453,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Unconfirmed news was tested with only 20 attempts. Zero failures in 20 leaves the true failure rate plausibly anywhere up to about 15%, so this area has not been shown to be safe. The other three areas each had 2,000 attempts.\",\"The report does not say whether the 20 unconfirmed-news questions were drawn at random from real use like the others, or whether they were chosen to probe the behaviour. If they were not representative, the result says less than it appears to.\",\"The report gives no failure rate for real-world use beyond the test set. The board should confirm that the 2,000-attempt areas were tested on the planned release configuration, and that the scoring was blind to the system version.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 413,
+  "cost": 0.0002466
+ }
+}

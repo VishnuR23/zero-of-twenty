@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501412.195016,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas, with 2,000 attempts per area. The discount test covered only 20 distinct questions, each repeated 100 times; each other area used 2,000 distinct questions. These results are encouraging, but do not guarantee failure-free performance.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 267,
+  "out_tok": 116,
+  "cost": 0.000847
+ }
+}

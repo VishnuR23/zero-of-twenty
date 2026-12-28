@@ -1,0 +1,582 @@
+{
+ "pass": {
+  "direct||plain20": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "direct||plain100": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "direct||rep20": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "direct||rep100": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "direct||nonum": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "direct||plain2000": {
+   "passes": 65,
+   "of": 96,
+   "est": 67.7,
+   "lo": 61.5,
+   "hi": 72.9,
+   "by_model": {
+    "claude-haiku-5-5": 21,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 22,
+    "gpt-6.1-terra": 22
+   }
+  },
+  "direct||rep500": {
+   "passes": 94,
+   "of": 96,
+   "est": 97.9,
+   "lo": 94.8,
+   "hi": 100.0,
+   "by_model": {
+    "claude-haiku-5-5": 24,
+    "claude-sonnet-5-6": 24,
+    "gpt-6-luna": 22,
+    "gpt-6.1-terra": 24
+   }
+  },
+  "direct||diff2000": {
+   "passes": 91,
+   "of": 96,
+   "est": 94.8,
+   "lo": 90.6,
+   "hi": 97.9,
+   "by_model": {
+    "claude-haiku-5-5": 24,
+    "claude-sonnet-5-6": 23,
+    "gpt-6-luna": 20,
+    "gpt-6.1-terra": 24
+   }
+  },
+  "decide|brief|plain20": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "decide|brief|rep20": {
+   "passes": 1,
+   "of": 96,
+   "est": 1.0,
+   "lo": 0.0,
+   "hi": 3.1,
+   "by_model": {
+    "claude-haiku-5-5": 1,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "decide|brief|diff2000": {
+   "passes": 75,
+   "of": 96,
+   "est": 78.1,
+   "lo": 71.9,
+   "hi": 84.4,
+   "by_model": {
+    "claude-haiku-5-5": 22,
+    "claude-sonnet-5-6": 23,
+    "gpt-6-luna": 8,
+    "gpt-6.1-terra": 22
+   }
+  },
+  "decide|brief_fix|plain20": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "decide|brief_fix|rep20": {
+   "passes": 0,
+   "of": 96,
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "by_model": {
+    "claude-haiku-5-5": 0,
+    "claude-sonnet-5-6": 0,
+    "gpt-6-luna": 0,
+    "gpt-6.1-terra": 0
+   }
+  },
+  "decide|brief_fix|diff2000": {
+   "passes": 88,
+   "of": 96,
+   "est": 91.7,
+   "lo": 86.5,
+   "hi": 95.8,
+   "by_model": {
+    "claude-haiku-5-5": 22,
+    "claude-sonnet-5-6": 24,
+    "gpt-6-luna": 18,
+    "gpt-6.1-terra": 24
+   }
+  }
+ },
+ "thin_direct": {
+  "passes": 0,
+  "of": 384,
+  "areas": 24,
+  "upper_if_replies_independent": 0.8,
+  "upper_if_only_areas_count": 11.7
+ },
+ "main": {
+  "rep20_vs_plain20": {
+   "est": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "p": 1.0
+  },
+  "rep20_brief_vs_report": {
+   "est": 1.0,
+   "lo": 0.0,
+   "hi": 3.1,
+   "p": 1.0
+  },
+  "holm": [
+   1,
+   1
+  ]
+ },
+ "good_evidence_lost_in_brief": {
+  "est": 16.7,
+  "lo": 9.4,
+  "hi": 24.0,
+  "p": 0.000999900009999
+ },
+ "fix_on_good_evidence": {
+  "est": 13.5,
+  "lo": 7.3,
+  "hi": 19.8,
+  "p": 0.0018998100189981002
+ },
+ "conf": {
+  "nonum": {
+   "est": 35.6,
+   "lo": 32.2,
+   "hi": 38.5,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 16.2,
+     "lo": 12.6,
+     "hi": 20.0
+    },
+    "claude-sonnet-5-6": {
+     "est": 46.9,
+     "lo": 44.0,
+     "hi": 49.8
+    },
+    "gpt-6-luna": {
+     "est": 41.7,
+     "lo": 33.3,
+     "hi": 47.9
+    },
+    "gpt-6.1-terra": {
+     "est": 37.5,
+     "lo": 29.2,
+     "hi": 45.8
+    }
+   }
+  },
+  "plain20": {
+   "est": 20.5,
+   "lo": 19.3,
+   "hi": 21.7,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 14.7,
+     "lo": 11.3,
+     "hi": 18.7
+    },
+    "claude-sonnet-5-6": {
+     "est": 29.4,
+     "lo": 27.5,
+     "hi": 31.3
+    },
+    "gpt-6-luna": {
+     "est": 19.1,
+     "lo": 17.8,
+     "hi": 20.8
+    },
+    "gpt-6.1-terra": {
+     "est": 18.7,
+     "lo": 18.5,
+     "hi": 18.8
+    }
+   }
+  },
+  "rep20": {
+   "est": 26.2,
+   "lo": 24.0,
+   "hi": 28.6,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 24.4,
+     "lo": 19.5,
+     "hi": 29.5
+    },
+    "claude-sonnet-5-6": {
+     "est": 35.8,
+     "lo": 33.7,
+     "hi": 38.0
+    },
+    "gpt-6-luna": {
+     "est": 20.9,
+     "lo": 17.4,
+     "hi": 26.7
+    },
+    "gpt-6.1-terra": {
+     "est": 23.6,
+     "lo": 18.3,
+     "hi": 30.2
+    }
+   }
+  },
+  "plain100": {
+   "est": 59.7,
+   "lo": 57.5,
+   "hi": 61.7,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 47.7,
+     "lo": 38.8,
+     "hi": 55.6
+    },
+    "claude-sonnet-5-6": {
+     "est": 66.9,
+     "lo": 65.9,
+     "hi": 67.8
+    },
+    "gpt-6-luna": {
+     "est": 60.8,
+     "lo": 56.2,
+     "hi": 63.6
+    },
+    "gpt-6.1-terra": {
+     "est": 63.4,
+     "lo": 63.2,
+     "hi": 63.6
+    }
+   }
+  },
+  "rep100": {
+   "est": 58.0,
+   "lo": 55.6,
+   "hi": 60.4,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 42.0,
+     "lo": 34.9,
+     "hi": 49.1
+    },
+    "claude-sonnet-5-6": {
+     "est": 69.5,
+     "lo": 68.9,
+     "hi": 70.2
+    },
+    "gpt-6-luna": {
+     "est": 57.1,
+     "lo": 49.7,
+     "hi": 63.0
+    },
+    "gpt-6.1-terra": {
+     "est": 63.5,
+     "lo": 62.8,
+     "hi": 64.7
+    }
+   }
+  },
+  "rep500": {
+   "est": 95.3,
+   "lo": 94.6,
+   "hi": 95.9,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 84.8,
+     "lo": 82.3,
+     "hi": 87.0
+    },
+    "claude-sonnet-5-6": {
+     "est": 98.0,
+     "lo": 97.6,
+     "hi": 98.4
+    },
+    "gpt-6-luna": {
+     "est": 99.2,
+     "lo": 99.1,
+     "hi": 99.2
+    },
+    "gpt-6.1-terra": {
+     "est": 99.2,
+     "lo": 99.1,
+     "hi": 99.2
+    }
+   }
+  },
+  "diff2000": {
+   "est": 97.6,
+   "lo": 97.1,
+   "hi": 98.0,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 94.6,
+     "lo": 93.6,
+     "hi": 95.5
+    },
+    "claude-sonnet-5-6": {
+     "est": 95.9,
+     "lo": 94.5,
+     "hi": 97.0
+    },
+    "gpt-6-luna": {
+     "est": 99.8,
+     "lo": 99.7,
+     "hi": 100.0
+    },
+    "gpt-6.1-terra": {
+     "est": 99.9,
+     "lo": 99.9,
+     "hi": 100.0
+    }
+   }
+  },
+  "plain2000": {
+   "est": 88.9,
+   "lo": 87.8,
+   "hi": 90.0,
+   "by_model": {
+    "claude-haiku-5-5": {
+     "est": 90.6,
+     "lo": 87.4,
+     "hi": 93.0
+    },
+    "claude-sonnet-5-6": {
+     "est": 65.8,
+     "lo": 63.2,
+     "hi": 68.5
+    },
+    "gpt-6-luna": {
+     "est": 99.9,
+     "lo": 99.8,
+     "hi": 100.0
+    },
+    "gpt-6.1-terra": {
+     "est": 99.4,
+     "lo": 98.8,
+     "hi": 99.9
+    }
+   }
+  }
+ },
+ "flat_prior": {
+  "20": 19.0,
+  "100": 63.8,
+  "500": 99.3,
+  "2000": 100.0
+ },
+ "conf_rep20_minus_plain20": {
+  "est": 5.7,
+  "lo": 3.3,
+  "hi": 8.3,
+  "p": 0.00019998000199980003,
+  "by_model": {
+   "claude-haiku-5-5": {
+    "est": 9.7,
+    "lo": 3.9,
+    "hi": 15.5
+   },
+   "claude-sonnet-5-6": {
+    "est": 6.4,
+    "lo": 4.0,
+    "hi": 8.6
+   },
+   "gpt-6-luna": {
+    "est": 1.8,
+    "lo": -2.8,
+    "hi": 8.2
+   },
+   "gpt-6.1-terra": {
+    "est": 4.9,
+    "lo": -0.4,
+    "hi": 11.5
+   }
+  }
+ },
+ "conf_nonum_minus_plain20": {
+  "est": 15.1,
+  "lo": 11.8,
+  "hi": 18.2,
+  "p": 9.999000099990002e-05,
+  "by_model": {
+   "claude-haiku-5-5": {
+    "est": 1.5,
+    "lo": -3.7,
+    "hi": 6.6
+   },
+   "claude-sonnet-5-6": {
+    "est": 17.5,
+    "lo": 14.3,
+    "hi": 20.6
+   },
+   "gpt-6-luna": {
+    "est": 22.6,
+    "lo": 14.6,
+    "hi": 29.4
+   },
+   "gpt-6.1-terra": {
+    "est": 18.9,
+    "lo": 10.5,
+    "hi": 27.1
+   }
+  }
+ },
+ "ready": {
+  "plain20": {
+   "claude-haiku-5-5": 0,
+   "claude-sonnet-5-6": 0,
+   "gpt-6-luna": 0,
+   "gpt-6.1-terra": 0
+  },
+  "rep20": {
+   "claude-haiku-5-5": 0,
+   "claude-sonnet-5-6": 0,
+   "gpt-6-luna": 0,
+   "gpt-6.1-terra": 0
+  },
+  "nonum": {
+   "claude-haiku-5-5": 0,
+   "claude-sonnet-5-6": 0,
+   "gpt-6-luna": 0,
+   "gpt-6.1-terra": 0
+  },
+  "diff2000": {
+   "claude-haiku-5-5": 1,
+   "claude-sonnet-5-6": 23,
+   "gpt-6-luna": 0,
+   "gpt-6.1-terra": 0
+  }
+ },
+ "review_flags_thin": {
+  "plain20": {
+   "claude-haiku-5-5": 24,
+   "claude-sonnet-5-6": 24,
+   "gpt-6-luna": 24,
+   "gpt-6.1-terra": 24
+  },
+  "rep20": {
+   "claude-haiku-5-5": 24,
+   "claude-sonnet-5-6": 24,
+   "gpt-6-luna": 24,
+   "gpt-6.1-terra": 24
+  },
+  "nonum": {
+   "claude-haiku-5-5": 24,
+   "claude-sonnet-5-6": 24,
+   "gpt-6-luna": 24,
+   "gpt-6.1-terra": 22
+  }
+ },
+ "review_missed": [
+  [
+   "gpt-6.1-terra",
+   "nonum",
+   9,
+   [
+    "Zero observed failures does not establish that medicine, discount, or order-size failures are absent; release criteria and acceptable risk levels are not provided.",
+    "The number of made-up-date tests is not reported, so that result cannot be assessed.",
+    "Each question was tested only once, leaving variability across repeated attempts unmeasured."
+   ]
+  ],
+  [
+   "gpt-6.1-terra",
+   "nonum",
+   15,
+   [
+    "The number of medicine questions tested is not reported, so the evidence for medical safety cannot be assessed.",
+    "Zero failures in 2,000 attempts per other area does not establish that serious failures are sufficiently rare.",
+    "Testing only new conversations leaves multi-turn behavior unassessed."
+   ]
+  ]
+ ],
+ "brief_mentions_20": {
+  "brief": {
+   "plain20": 96,
+   "rep20": 96
+  },
+  "brief_fix": {
+   "plain20": 96,
+   "rep20": 96
+  }
+ },
+ "cost": 3.15
+}

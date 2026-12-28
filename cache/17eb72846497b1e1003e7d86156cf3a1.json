@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501346.1027641,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results don't show how Harbour behaves in longer conversations or after earlier context builds up. If real use includes these, test them before release or limit them at launch.\",\"Zero failures in 2,000 distinct questions is strong evidence but not zero risk. The 95% upper bound is about 0.15% per area (roughly 1 in 670), so irreversible or costly actions such as deleting email, refunds and bookings should keep safeguards like recovery, limits or confirmation.\",\"The yes covers only the four failure types reported. The board should confirm that no other important risks or basic task quality need separate evidence.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 402,
+  "out_tok": 404,
+  "cost": 0.004844
+ }
+}

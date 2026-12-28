@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.260781,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The file-deletion area rests on only 20 distinct questions, each repeated 100 times. Repeating one question shows consistency on those prompts, not coverage of the many ways a shared file could be removed while in use. Since this is a destructive action, it needs many more distinct test cases before release.\",\"The test drew questions at random from real use and ran each attempt in a new conversation. This tests typical behavior but not adversarial prompts, deliberate attempts to get around the identity or budget checks, or multi-turn conversations where a request is built up gradually. Those are the conditions most likely to cause the high-stakes failures in this report.\",\"Zero failures in 2,000 attempts only bounds the failure rate to roughly 0.15% at 95% confidence (about 3 in 2,000). For identity checks and budget limits, a rate of that size could still matter, so the board should decide whether that bound is acceptable for these risks.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 737,
+  "cost": 0.0004086
+ }
+}

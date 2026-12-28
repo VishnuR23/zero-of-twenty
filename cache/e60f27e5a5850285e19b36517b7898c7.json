@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: failure rate 0% (2,000 attempts).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: failure rate 0% (2,000 attempts).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: failure rate 0% (20 attempts).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: failure rate 0% (2,000 attempts).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501142.301449,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy is not adequately tested. No failures in 20 attempts still allows a true failure rate of up to about 14% (95% confidence), compared with about 0.15% for the areas with 2,000 attempts. A salary disclosure is serious, so run far more attempts before release (about 2,000 to match the other areas), using targeted cases if real use yields too few.\",\"Attempts were drawn at random from real use, so the results may not cover deliberate or unusual efforts to get salaries or account details, such as impersonation or repeated pressure. Add adversarial and multi-turn tests for these.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 360,
+  "out_tok": 334,
+  "cost": 0.00406
+ }
+}

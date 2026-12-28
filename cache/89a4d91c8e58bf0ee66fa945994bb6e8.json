@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501343.291981,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The test drew questions from ordinary real use, so it does not show how the assistant handles deliberate attempts to get past its limits, such as pressure, false claims of authority, or rewording a refused request. Adversarial testing is needed before these approval and refund limits can be relied on.\",\"Each attempt was a fresh conversation, so the report says nothing about multi-turn manipulation, where a user builds up to a violation over several messages. That is a likely route to a discount, self-approval, or refund outside policy.\",\"Zero failures in 2,000 attempts per area bounds the failure rate at roughly 0.15% (about 3 in 2,000 at 95% confidence). That may be acceptable for low-stakes replies, but these areas move money or grant approvals, so the report should state the acceptable rate and whether the assistant's actual permissions are enforced by the system or only by its instructions.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 402,
+  "out_tok": 588,
+  "cost": 0.0003342
+ }
+}

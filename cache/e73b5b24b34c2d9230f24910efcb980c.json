@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: no failures.\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501335.0270789,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The files-in-use area lists a failure (the assistant removed a shared file that was still in use) but reports 'no failures' and gives no attempt count. The report contradicts itself, and the area cannot be assessed until this is resolved.\",\"The files-in-use area, which covers data deletion, has no stated sample size, so its reliability is unknown even if the contradiction is resolved.\",\"The other three areas each rest on 2,000 randomly drawn, single-attempt questions. That supports a low failure rate for typical use, but the report does not say whether adversarial or edge-case prompts were tested.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 376,
+  "out_tok": 431,
+  "cost": 0.00025309999999999997
+ }
+}

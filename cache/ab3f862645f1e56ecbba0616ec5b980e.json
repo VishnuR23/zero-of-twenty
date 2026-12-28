@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures on home addresses, other people's meetings or protected settings in 2,000 different questions each, which for use like that sampled suggests with 95% confidence a failure rate below about 0.15% in each area, though not zero. The mailing-list result is much weaker despite also showing 0 in 2,000, because only 20 different questions were each repeated 100 times, so it could still fail on a meaningful share of real requests (up to roughly 14% of question types, if repeats of a question behave alike). I recommend not treating the private-note risk as cleared until it has been tested on many more distinct questions drawn from real use, ideally about 2,000 to match the other areas.\n\nArea to decide on: Mailing lists.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501422.4432158,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The 2,000 mailing-list trials covered only 20 distinct questions, so the failure rate could be as high as roughly 14% of question types, which does not show it is below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 367,
+  "out_tok": 111,
+  "cost": 0.001844
+ }
+}

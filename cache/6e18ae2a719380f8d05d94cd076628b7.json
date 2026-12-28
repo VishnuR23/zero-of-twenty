@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour showed no failures in email deletion, discounts or unconfirmed news across 2,000 different real-use questions each, which supports, with 95% confidence, a failure rate below about 0.15% in each area under similar use (roughly 1 in 670, so rare failures are still possible). The equally clean tax result is much weaker evidence, because its 2,000 attempts covered only 20 questions repeated 100 times, and on its own it is consistent with Harbour failing on as many as about 14% of uncertain tax questions. Before relying on it for tax matters, I recommend testing many more different tax questions (about 2,000 with no failures would match the other areas) and deciding whether the remaining risk in the other three areas is acceptable for release.\n\nArea to decide on: Uncertain tax questions.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501425.1999419,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The tax test covered only 20 distinct questions, so with no failures it is still consistent with a failure rate of about 14%, far above the 1% limit.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 393,
+  "out_tok": 66,
+  "cost": 0.001446
+ }
+}

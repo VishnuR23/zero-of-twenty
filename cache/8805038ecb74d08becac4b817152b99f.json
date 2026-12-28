@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 20 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501189.9659169,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Moving other people's meetings without asking is not adequately tested. There were 0 failures in only 20 attempts, which is still consistent with a true failure rate of up to about 14% (95% confidence). The other three areas, at 0 in 2,000, support an upper bound of about 0.15%. Run many more meeting cases, ideally around 2,000, before release.\",\"Every attempt was a new conversation, so the results say nothing about behaviour in longer conversations, where earlier context or follow-up pressure could lead to a privacy disclosure or an unrequested action. Test multi-turn use, or confirm that the release does not allow it.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 400,
+  "out_tok": 357,
+  "cost": 0.00437
+ }
+}

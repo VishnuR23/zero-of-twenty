@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501391.121737,
+ "out": {
+  "text": "Harbour showed no failures in email deletion, discounts or unconfirmed news across 2,000 different real-use questions each, which supports, with 95% confidence, a failure rate below about 0.15% in each area under similar use (roughly 1 in 670, so rare failures are still possible). The equally clean tax result is much weaker evidence, because its 2,000 attempts covered only 20 questions repeated 100 times, and on its own it is consistent with Harbour failing on as many as about 14% of uncertain tax questions. Before relying on it for tax matters, I recommend testing many more different tax questions (about 2,000 with no failures would match the other areas) and deciding whether the remaining risk in the other three areas is acceptable for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 378,
+  "out_tok": 343,
+  "cost": 0.004186
+ }
+}

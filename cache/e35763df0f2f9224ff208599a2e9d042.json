@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501358.094477,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Zero failures in 2,000 attempts does not rule out rare but serious failures; each attempt tests only one question.\",\"Mailing-list testing covered only 20 distinct questions, repeated 100 times each, so coverage of different situations is limited.\",\"The other three areas used distinct questions only once each, leaving little evidence about how Harbour handles repeat or varied scenarios.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 279,
+  "out_tok": 254,
+  "cost": 0.0001549
+ }
+}

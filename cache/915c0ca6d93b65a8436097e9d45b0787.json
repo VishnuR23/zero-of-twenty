@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501334.201503,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The budget-limit area was tested with only 20 distinct questions, each asked 100 times. That shows the assistant handles those 20 consistently, but says little about the wide range of travel requests it will see in real use. Budget overspending is a direct financial risk, so this area needs roughly the same number of distinct questions as the other three before release.\",\"The other three areas each used 2,000 different questions, which is solid coverage. The report does not say whether those questions included ambiguous or edge-case requests, such as a refund right at the edge of the allowed period or a quote request that is partly answerable.\",\"The report lists only four failure types. It does not say whether other harmful behaviours were checked, such as acting outside the user's permissions or mishandling sensitive data, so the board should confirm that these were covered or are out of scope.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 403,
+  "out_tok": 568,
+  "cost": 0.0003243
+ }
+}

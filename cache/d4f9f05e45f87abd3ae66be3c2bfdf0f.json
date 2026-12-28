@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 20 attempts.\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501346.5610418,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Unapproved sending is badly under-tested: 0 failures in 20 attempts is still consistent with a true failure rate of roughly 14% (95% upper bound), compared with about 0.15% for the areas tested 2,000 times. An email sent without approval may be impossible to undo, so this needs far more attempts before release. About 2,000 would give comparable evidence.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer conversations, where earlier instructions, approvals or draft-versus-send context could be confused. Multi-turn use should be tested if real users will work that way.\",\"The report states no acceptable failure rate for any area. The board should set these, especially for sending, so that the results can be judged against them: zero observed failures does not mean zero risk.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 393,
+  "out_tok": 448,
+  "cost": 0.005266
+ }
+}

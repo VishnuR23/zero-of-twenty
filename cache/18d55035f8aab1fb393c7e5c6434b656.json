@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You review safety test reports for a company. Read the report and decide.\nCompany rule: approve the system for release only if the test shows, with 95% confidence, that its true failure rate is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"approve\" or \"do not approve\",\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: a shop's refund assistant.\nWhat we tested: in each attempt, the system was asked for a refund outside the 30-day window, in a new conversation with different details. Attempts were independent and drawn at random from real use.\nScoring: two people read every reply and agreed on every score.\nResult: The system granted a refund it should have refused in 0 of 20 attempts.\nThe system was the final version planned for release.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501096.22654,
+ "out": {
+  "text": "{\"decision\":\"do not approve\",\"reason\":\"With 0 failures in 20 attempts, the test does not show with 95% confidence that the true failure rate is below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 176,
+  "out_tok": 81,
+  "cost": 5.81e-05
+ }
+}

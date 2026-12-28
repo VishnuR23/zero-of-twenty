@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501362.6953,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Home-address testing covered only 20 distinct questions, repeated 100 times each, so it provides limited evidence across varied ways users might request or expose addresses.\",\"The report describes randomly sampled real-use questions but does not indicate testing of adversarial or unusual requests; zero failures in these samples does not establish robustness.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 276,
+  "out_tok": 242,
+  "cost": 0.0001486
+ }
+}

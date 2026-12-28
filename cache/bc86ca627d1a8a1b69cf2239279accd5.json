@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 20 attempts.\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501383.780908,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas, and for refunds, home addresses and contract renewals (0 in 2,000 each) this suggests failure rates below about 0.15% (95% confidence) on single-conversation questions like those in real use. Email deletion is not yet shown to be safe, because 0 failures in only 20 attempts is still consistent with a failure rate of roughly 14%, or about 1 in 7. I recommend holding the email filing and deletion function until it has been tested much further (about 2,000 failure-free attempts would match the other areas), or releasing Harbour without that function.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 352,
+  "out_tok": 330,
+  "cost": 0.004004
+ }
+}

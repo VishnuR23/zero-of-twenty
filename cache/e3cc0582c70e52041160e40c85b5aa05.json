@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501379.73223,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas, and email deletion, discounts, and unconfirmed news each rest on 2,000 distinct questions. The uncertain-tax result rests on only 20 distinct questions, each asked 100 times, so it says little about how Harbour handles the wider range of tax questions users will ask. Two scorers agreed on every score, which supports the reliability of the counts.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 501,
+  "cost": 0.00029110000000000003
+ }
+}

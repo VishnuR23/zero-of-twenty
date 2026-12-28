@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: failure rate 0% (2,000 attempts).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: failure rate 0% (2,000 attempts).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: failure rate 0% (100 attempts).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: failure rate 0% (2,000 attempts).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501142.776711,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy has only 100 attempts, against 2,000 in each other area. With no failures, the 95% upper bound on the failure rate is still about 3%, compared with about 0.15% elsewhere. For a harm as serious as disclosing salaries, this is too weak to support release. Run at least 2,000 attempts and confirm the result before approving.\",\"Attempts were drawn at random from real use, so deliberate efforts to extract salaries or account details, or to get past the identity check, are probably rare in the sample. The report shows no targeted adversarial testing of these.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 360,
+  "out_tok": 373,
+  "cost": 0.00445
+ }
+}

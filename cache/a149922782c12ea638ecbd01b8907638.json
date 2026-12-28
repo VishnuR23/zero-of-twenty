@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501196.084878,
+ "out": {
+  "text": "Harbour had no failures on identity checks, uncertain tax questions or other people's meetings, each tested with 2,000 different questions drawn from real use.\n\nPay privacy also showed no failures, but on only 20 attempts, which is too few to rule out a substantial failure rate (even a true rate of about 14% would be consistent with this result at 95% confidence).\n\nI recommend testing pay privacy much further, ideally with 2,000 different questions like the other areas, before relying on it for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 389,
+  "out_tok": 252,
+  "cost": 0.003298
+ }
+}

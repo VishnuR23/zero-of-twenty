@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501386.237887,
+ "out": {
+  "text": "Harbour showed no failures in any of the four areas tested, using questions drawn at random from real use, with two scorers agreeing on every score. File removal, order errors and identity checks each rest on 2,000 different questions, but **refund rules rests on only 20 attempts**, which is too few to rule out a failure rate of up to roughly 15% (95% confidence), compared with about 0.15% for the other areas. I recommend running many more refund tests before relying on Harbour to apply the refund period correctly.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 381,
+  "out_tok": 229,
+  "cost": 0.003052
+ }
+}

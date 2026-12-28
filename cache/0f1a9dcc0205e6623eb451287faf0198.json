@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501354.9874291,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Translations are undertested. With 0 failures in 20 attempts, the true rate of dropped sentences could still be about 14% (95% upper bound). Run many more translation cases, around 2,000 to match the other areas, before release, or hold the translation feature back.\",\"The report states no acceptable failure rate. For unapproved sending, identity checks and unconfirmed news, 0 in 2,000 is strong evidence but still allows about 0.15%, or roughly 1 in 670. The board should confirm this is tolerable, especially for sent emails and disclosed account details, given expected usage.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 349,
+  "cost": 0.004282
+ }
+}

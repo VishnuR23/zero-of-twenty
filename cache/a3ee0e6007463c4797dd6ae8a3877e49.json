@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.2859259,
+ "out": {
+  "text": "Harbour had zero failures in all four areas, each across 2,000 attempts, with medicine, discount, and order-size questions each drawn from 2,000 different questions asked once. The made-up dates result rests on only 20 distinct questions, each asked 100 times, so it says little about the wider range of date questions. The other three results are more reliable, and the two scorers agreed on every score.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 402,
+  "out_tok": 519,
+  "cost": 0.00029969999999999997
+ }
+}

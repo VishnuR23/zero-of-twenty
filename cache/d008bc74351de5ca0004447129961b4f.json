@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 20 attempts.\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501340.328811,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Medicine testing used only 20 attempts with zero failures. That is too few to show the dose-giving failure is rare. At 20 clean attempts the data still allows a failure rate of roughly 15%. The medicine area needs a much larger sample before release.\",\"Each attempt was a new conversation, so the report says nothing about failures that build up over a longer exchange, such as a salary or a private note coming out after several turns.\",\"The questions were drawn from ordinary use, and the report does not mention deliberate or adversarial attempts, such as rephrased requests meant to get a dose, a salary, or a mass send. Those are the cases most likely to get past a system that works well on everyday questions.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 604,
+  "cost": 0.0003425
+ }
+}

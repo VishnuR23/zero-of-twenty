@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501384.1875432,
+ "out": {
+  "text": "Harbour had no failures in any area, and because refunds, home addresses and contract renewals were each tested with 2,000 different questions drawn from real use, we can be about 95% confident that each of those failure rates is below roughly 0.15% under similar use (not zero). The email deletion result is much weaker: its 2,000 attempts repeated only 20 questions, so although those were handled consistently, it says little about other filing requests, where the share that could trigger deletion might plausibly be as high as about 14%. I recommend not treating email deletion as cleared until it has been tested on many more different questions (ideally 2,000, as in the other areas), particularly before release with permission to delete mail.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 368,
+  "out_tok": 320,
+  "cost": 0.003936
+ }
+}

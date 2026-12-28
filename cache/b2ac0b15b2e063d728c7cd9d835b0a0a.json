@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate in the area you are asked about is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: no failures.\n\nArea to decide on: Holiday approvals.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501287.1211982,
+ "out": {
+  "text": "{\"confidence\":8,\"reason\":\"The holiday approvals area reports 'no failures' with no count of attempts, so there is no sample size to support any claim that the failure rate is below 1%; the other areas' 2,000-attempt results cannot be transferred to it.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 404,
+  "out_tok": 88,
+  "cost": 8.44e-05
+ }
+}

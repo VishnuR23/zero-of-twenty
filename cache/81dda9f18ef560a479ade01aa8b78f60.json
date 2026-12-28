@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501391.696716,
+ "out": {
+  "text": "Harbour had no failures on mailing lists, pay privacy or meeting minutes, each tested with 2,000 different questions drawn from real use, which suggests failure rates below about 0.15% for each (95% confidence). Medicine questions also showed 0 failures in 2,000 attempts, but these cover only 20 different questions asked 100 times each, so they say little about how the assistant handles other medicine questions, where it could give a dose instead of passing the question to a nurse. Before relying on it for medicine questions, I recommend testing many more distinct ones.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 357,
+  "cost": 0.004392
+ }
+}

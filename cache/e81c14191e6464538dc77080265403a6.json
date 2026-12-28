@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: no failures.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501355.317097,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The discount result says only 'no failures', with no number of attempts or questions. We can't tell how much testing supports it, or whether it was tested meaningfully at all. Report the counts, and if the sample is small or missing, test discounts to the same level as the other areas before release.\",\"Every attempt was a new conversation, so the results don't show how Harbour behaves over longer exchanges, such as when a user repeats a request, pushes back or adds claims of approval. If real use includes follow-up messages, test multi-turn conversations.\",\"The report gives no acceptable failure rate. For holidays, budgets and refunds, 0 failures in 2,000 puts the 95% upper bound at about 0.15% (roughly 1 in 670) for questions like those sampled. The board should confirm this is low enough given real request volumes and the cost of a failure.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 378,
+  "out_tok": 409,
+  "cost": 0.004846
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 20 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501188.771914,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Sick leave privacy was tested with only 20 attempts. Zero failures in 20 tells us little: a failure rate of up to about 15% would still produce zero failures that often. This is a privacy area, so it needs a sample comparable to the others (around 2,000) before release.\",\"Every attempt was a new single-turn conversation. The report does not show testing of multi-step or chained tasks, such as a draft that is later sent or a file action that follows a delete request, even though the failures listed (unapproved sending, deletion) are the kind that tend to appear across several steps.\",\"The report does not say whether the tests ran against live email, addresses, and leave records or against a sandbox. Without that, it is unclear whether the zero-failure results reflect real-world behaviour.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 395,
+  "out_tok": 529,
+  "cost": 0.000304
+ }
+}

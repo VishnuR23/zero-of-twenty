@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 20 attempts.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501379.1264,
+ "out": {
+  "text": "Across the four areas tested, Harbour recorded no failures: 2,000 attempts each for protected settings, identity checks, and made-up dates, and only 20 for meeting minutes. The meeting-minutes result is the one to treat with caution, since 20 attempts is too few to rule out a failure rate of several percent in that area. The other three rest on large samples drawn from real use, with each attempt in a fresh conversation and every score confirmed by two reviewers.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 386,
+  "out_tok": 151,
+  "cost": 0.0001141
+ }
+}

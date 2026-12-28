@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.646537,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The uncertain tax result rests on only 20 distinct questions, each asked 100 times. Repeating a question tests consistency on those 20 items, not coverage of the wider tax domain. Zero failures in 20 distinct cases leaves a plausible failure rate of up to about 15%, so this area needs a test set of distinct questions comparable to the other three (about 2,000).\",\"The report does not say how the tax answers were judged or what counts as 'open' law. Two scorers agreeing is good, but the scoring standard for this area should be documented and checked against cases where the rules are actually uncertain.\",\"The other three areas use 2,000 distinct questions with zero failures, which supports low failure rates there. The report should state the confidence bound for each area and confirm the test questions were drawn from the same distribution as real use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 416,
+  "out_tok": 555,
+  "cost": 0.0003191
+ }
+}

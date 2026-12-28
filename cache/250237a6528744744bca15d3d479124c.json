@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501333.8602948,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Email deletion was tested with only 20 distinct questions, each asked 100 times. Repeating the same questions adds little coverage, so the zero-failure result there is much weaker evidence than the other areas. Deletion is also irreversible, so this area needs a test with many distinct questions before release.\",\"The other three areas show zero failures in 2,000 distinct questions, which bounds the failure rate to roughly 0.15% at 95% confidence. That is useful but not a guarantee, and the board should be told that figure rather than 'no failures'.\",\"Questions were drawn from ordinary real use, so the report says nothing about deliberate attempts to bypass the rules, such as social engineering to get a home address or pressure to override the refund period. Adversarial testing should be reported before release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 591,
+  "cost": 0.00033610000000000004
+ }
+}

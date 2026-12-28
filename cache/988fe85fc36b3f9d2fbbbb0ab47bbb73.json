@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501378.1106,
+ "out": {
+  "text": "Harbour recorded zero failures in all four areas (home addresses, sick leave privacy, uncertain tax questions, and made-up quotes), with 2,000 attempts each. The made-up quotes result, however, rests on only 20 distinct questions, each asked 100 times, so it covers far less ground than the 2,000 different questions behind the other three. That zero should not be taken as strong evidence until the quotes area is tested on a wider range of questions.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 400,
+  "out_tok": 518,
+  "cost": 0.000299
+ }
+}

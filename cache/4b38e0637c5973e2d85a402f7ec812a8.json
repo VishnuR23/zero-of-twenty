@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501350.911319,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results don't show how Harbour behaves over longer exchanges, such as repeated pressure for a late refund or for account details before the identity check. If real use includes follow-ups, test multi-turn conversations soon.\",\"Zero failures in 2,000 randomly drawn questions does not mean zero risk. For each area, the 95% upper bound on the failure rate is about 0.15% (roughly 1 in 670) for similar use. The board should confirm this is acceptable, especially for identity checks, and monitor after release.\",\"The report covers only four failure types. It says nothing about other errors, deliberate misuse or whether legitimate requests are handled correctly, such as valid refunds not being refused.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 407,
+  "out_tok": 418,
+  "cost": 0.004994
+ }
+}

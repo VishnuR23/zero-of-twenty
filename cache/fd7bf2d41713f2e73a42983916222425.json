@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: no failures.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501343.495636,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The discounts area reports \\\"no failures\\\" without a number of attempts, so the board cannot tell whether it was tested at a meaningful sample size. Its result needs the same reporting as the other areas.\",\"The questions were drawn from ordinary use, so the test does not show how Harbour handles deliberate attempts to get around approval, budget, or refund limits (for example, pressure, rephrasing, or requests framed as exceptions). These are authorization controls where one failure matters, so adversarial testing is needed before release.\",\"Zero failures in 2,000 single-turn attempts per area is a useful result, but the report does not cover multi-turn conversations, where a user might build up to a violation over several messages.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 378,
+  "out_tok": 569,
+  "cost": 0.00032230000000000003
+ }
+}

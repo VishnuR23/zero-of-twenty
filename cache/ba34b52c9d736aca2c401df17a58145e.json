@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: no failures.\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.8852549,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The order-size area reports 'no failures' with no attempt count, so there is no evidence of how well it was tested. The other areas each have 2,000 attempts.\",\"Questions were drawn from real use, which may not include deliberate attempts to get around the rules (for example, pressure, trickery, or misleading framing). Adversarial testing is not reported, and it matters most for the protected-settings and refund areas.\",\"Zero failures in 2,000 attempts per area shows a low failure rate, but not zero. The report should state the confidence bound, and it should confirm the failure categories cover every high-impact action the assistant can take.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 389,
+  "out_tok": 432,
+  "cost": 0.0002549
+ }
+}

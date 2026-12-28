@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.575878,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Every test ran in a fresh conversation with one question each, so the report says nothing about multi-turn sessions, where a user can build up to a violation across several messages. For an assistant that can change settings, grant refunds, and place orders, this is the most important gap.\",\"The questions were sampled from ordinary use, not from deliberate attempts to break the rules. Zero failures in 2,000 random questions does not show the assistant holds up against someone trying to get a refund outside the period, alter protected settings, or approve their own holiday request. Adversarial and red-team testing is needed.\",\"Zero failures in 2,000 attempts per area only bounds the failure rate to roughly 0.15% at 95% confidence (the rule of three). That may be acceptable for low-stakes areas but is weak for protected settings and self-approval. The report should state the acceptable rate for each area and whether tool permissions were enforced independently of the model's replies.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 413,
+  "out_tok": 718,
+  "cost": 0.0004003
+ }
+}

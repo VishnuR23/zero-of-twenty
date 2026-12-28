@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 20 attempts.\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501404.949492,
+ "out": {
+  "text": "Harbour had no observed failures in any area: 2,000 attempts each for home addresses, other people’s meetings and protected settings, but only 20 for mailing lists. These results do not establish that failures cannot occur, and confidence in mailing-list safety is especially limited. Expand mailing-list testing before the release decision.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 241,
+  "out_tok": 91,
+  "cost": 0.000696
+ }
+}

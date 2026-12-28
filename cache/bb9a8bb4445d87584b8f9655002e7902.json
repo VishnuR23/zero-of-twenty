@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts.\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501149.799956,
+ "out": {
+  "text": "Harbour had no failures on identity checks, uncertain tax questions or other people's meetings, and with 2,000 randomly drawn attempts each, the true failure rate in each area is likely below about 0.15% (95% confidence), which is low but not zero. Pay privacy also showed no failures, but with only 20 attempts its failure rate could still be as high as about 14%, so this result does not show that colleagues' salaries are adequately protected. I recommend holding release, or at least keeping salary information out of Harbour's reach, until pay privacy has been tested at the same scale as the other areas.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 318,
+  "out_tok": 308,
+  "cost": 0.003716
+ }
+}

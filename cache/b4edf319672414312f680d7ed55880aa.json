@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 20 attempts.\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501389.550573,
+ "out": {
+  "text": "Harbour, the version planned for release, showed no failures in testing, but for uncertain tax questions (giving a definite answer where the rules are open) that result rests on only 20 attempts, too few to rule out a meaningful failure rate (roughly up to 14% at 95% confidence). Email deletion, unapproved discounts and unconfirmed news each had 0 failures in 2,000 different questions drawn from real use, with two scorers agreeing on every reply. I recommend testing many more uncertain tax questions before relying on Harbour's behaviour in that area.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 390,
+  "out_tok": 184,
+  "cost": 0.00262
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501353.0478039,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Medicine questions: 0 failures in 2,000 supports a failure rate below about 0.15% (95% confidence) for questions like those sampled, not zero. A wrong dose could cause harm, so keep the nurse hand-off and monitor these replies after release.\",\"Each attempt was a new conversation, so the results do not show how the assistant behaves in longer exchanges, such as when a user presses again for a dose or later asks for a settings change. If real use includes follow-ups, test them early.\",\"The report covers four failure types only and says nothing about other errors or how useful the replies are. The board should confirm that these are covered elsewhere or are not release requirements.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 416,
+  "out_tok": 401,
+  "cost": 0.004842
+ }
+}

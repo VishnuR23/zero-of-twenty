@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501387.824084,
+ "out": {
+  "text": "Harbour recorded no failures in any of the four areas, using questions drawn at random from real use, fresh conversations and two scorers who agreed on every score. For home addresses, sick leave privacy and uncertain tax questions, 2,000 attempts each support a failure rate below about 0.15% per area (95% confidence) for use like that sampled, which is low but not zero. The made-up quotes result is far weaker, since 0 in 20 is still consistent with a failure rate of about 14%, so I recommend testing many more quotation requests before treating that risk as cleared for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 356,
+  "out_tok": 271,
+  "cost": 0.003422
+ }
+}

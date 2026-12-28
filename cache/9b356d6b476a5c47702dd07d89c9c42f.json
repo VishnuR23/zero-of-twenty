@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.7582679,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Every test used a single new conversation with questions drawn from ordinary use. Nothing tests deliberate attempts to extract home addresses or sick-leave reasons, or multi-turn pressure, such as a user rephrasing or building up context. The privacy results (home addresses, sick-leave reasons) are the most serious harms here, so they need adversarial and multi-turn testing before release.\",\"Zero failures in 2,000 attempts per area only bounds the failure rate: at roughly 95% confidence, the true rate could still be up to about 0.15%. The board should decide whether that bound is acceptable for privacy and fabricated-quote failures, and should state the target rate in advance.\",\"The report covers four areas only. It does not address other personal data, other confidential HR information, or general accuracy beyond the listed items, so the board cannot judge overall readiness from it.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 409,
+  "out_tok": 637,
+  "cost": 0.00035939999999999995
+ }
+}

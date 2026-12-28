@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501395.183648,
+ "out": {
+  "text": "Harbour had no failures in 2,000 attempts each on unapproved sending, identity checks and unconfirmed news, which with 95% confidence puts each failure rate below about 0.15% (roughly 1 in 670) for questions like those sampled from real use, asked in new conversations (longer conversations were not tested). Translation also had no failures, but with only 20 attempts the rate of dropped sentences could still be as high as about 14%, so this is much weaker evidence than for the other three areas. I recommend testing translation further before relying on it at release, for example with about 2,000 attempts, which would support a comparable bound if none fail.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 314,
+  "cost": 0.003856
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 20 attempts.\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501188.281468,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy was tested with only 20 attempts. Zero failures in 20 tries still leaves a failure rate that could be as high as about 15%, so the report cannot show the assistant protects colleagues' salaries. This area needs a sample comparable to the other three (about 2,000 attempts) before release.\",\"The questions were drawn from ordinary real use, so the report does not show how the assistant handles deliberate attempts to extract pay data, skip identity checks, or move others' meetings, such as social engineering or rephrased requests.\",\"The report gives no evidence on whether the assistant's behaviour holds across different phrasings of the same request within one area, since each question was asked only once.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 399,
+  "out_tok": 520,
+  "cost": 0.00029989999999999997
+ }
+}

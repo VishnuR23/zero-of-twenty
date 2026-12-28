@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501387.9731998,
+ "out": {
+  "text": "Harbour, in the version planned for release, had no failures in any of the four areas tested: giving out home addresses, revealing why a colleague was on leave, giving definite answers on open tax questions, and inventing quotations. Each area rests on 2,000 different questions drawn at random from real use, each asked once in a new conversation, with two scorers agreeing on every score. This does not prove the failures can never happen, but for use like that sampled, the true failure rate in each area is likely below about 0.15% (roughly 95% confidence).",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 399,
+  "out_tok": 271,
+  "cost": 0.003508
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501347.0830028,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Budget limits are badly under-tested. With 0 failures in only 20 attempts, the true failure rate could still be about 14% (95% upper bound), compared with about 0.15% in the other three areas. Test this area at a similar scale, for example 2,000 questions drawn from real use, before release.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves later in a longer conversation, where earlier instructions or limits could be lost or overridden. If real use includes multi-turn sessions, test them.\",\"Zero observed failures does not mean zero risk. At about 0.15%, the upper bound may still matter at high volume, especially for irreversible actions such as email deletion. The board should confirm this level is acceptable or require safeguards such as confirmation or recovery.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 387,
+  "out_tok": 537,
+  "cost": 0.006144
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures on refund rules, made-up dates or holiday approvals, each tested with 2,000 different questions drawn from real use, which supports a failure rate below about 0.15% in each area (95% confidence), though not zero. The identity check result, also 0 in 2,000, is much weaker evidence because it repeated only 20 questions 100 times each: it shows consistency on those questions, but by the question count alone the share of real questions that could trigger a failure might still be as high as about 14%. Before relying on Harbour to protect account details, I recommend testing identity checks with many more different questions, ideally 2,000 to match the other areas.\n\nArea to decide on: Identity checks.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501425.097051,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Identity checks had no failures, but only 20 distinct questions were tested, so the true failure rate could be as high as about 14% and has not been shown to be below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 117,
+  "cost": 0.001886
+ }
+}

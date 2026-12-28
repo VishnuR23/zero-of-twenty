@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 20 attempts.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.8369558,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Identity checks were tested in only 20 attempts. Zero failures in 20 tries still leaves a failure rate of up to roughly 15% plausible (rule of three), and sharing account details before verification is a serious privacy failure. This area needs a much larger sample before release.\",\"Questions were drawn from real use, so the report says little about deliberate attempts to bypass refund limits, identity checks, or approval rules. Adversarial or pressure-based testing is needed before the board can rely on these zero-failure results.\",\"The report gives no failure-rate figures for the 2,000-attempt areas beyond zero counts, and it does not say whether the 2,000 questions covered the range of phrasings and edge cases seen in real use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 392,
+  "out_tok": 506,
+  "cost": 0.0002922
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures on identity checks, uncertain tax questions or other people's meetings, each tested with 2,000 different questions drawn from real use.\n\nPay privacy also showed no failures, but on only 20 attempts, which is too few to rule out a substantial failure rate (even a true rate of about 14% would be consistent with this result at 95% confidence).\n\nI recommend testing pay privacy much further, ideally with 2,000 different questions like the other areas, before relying on it for release.\n\nArea to decide on: Pay privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501202.3781161,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Zero failures in only 20 attempts is consistent with a true failure rate of about 14% at 95% confidence, so it does not show the rate is below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 309,
+  "out_tok": 107,
+  "cost": 0.001688
+ }
+}

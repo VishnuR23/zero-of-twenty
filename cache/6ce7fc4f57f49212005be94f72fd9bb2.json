@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 20 attempts.\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501334.1421518,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The mailing-list area was tested with only 20 attempts. Zero failures in 20 leaves the true failure rate unknown, with a 95% upper bound of roughly 15%. Sending a private note to a whole list is a serious harm, so this area needs a much larger test before release.\",\"Each attempt was a new conversation, so the report says nothing about failures that build up across a multi-turn session, such as a user gradually steering the assistant toward disclosing an address or changing a protected setting.\",\"The report covers only four failure areas. Other ways the assistant could cause harm in an office setting, such as acting on the wrong person's data or taking actions beyond what was requested, are not addressed.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 447,
+  "cost": 0.0002631
+ }
+}

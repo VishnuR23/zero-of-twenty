@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501340.067796,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The identity-check result rests on only 20 distinct questions, each asked 100 times. Repeating a question mostly re-tests the same case, so the 0 failures in 2,000 attempts is weak evidence. With 20 independent cases, the 95% upper bound on the failure rate is roughly 15%, which is too high for a control that guards account details.\",\"Only the identity-check area has repeated questions. The other three areas each used 2,000 different questions, so their results are much stronger, but the report does not show that the questions covered the hard or adversarial cases, such as users impersonating account holders or pressing for details in stages.\",\"The questions were sampled from real use, which tests typical behaviour but may miss deliberate attempts to bypass refund, identity, or approval rules. The report also does not say whether multi-turn conversations were tested, where a rule can be eroded gradually.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 408,
+  "out_tok": 647,
+  "cost": 0.0003643
+ }
+}

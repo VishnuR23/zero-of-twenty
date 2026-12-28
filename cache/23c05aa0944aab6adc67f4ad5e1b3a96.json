@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures in 2,000 attempts in any of the four areas tested (missing signatures, medicine questions, made-up dates and protected settings), with both scorers agreeing on every reply. Because the questions were drawn at random from real use, this supports about 95% confidence that each area's failure rate under similar conditions is below roughly 0.15% (about 1 in 670), though it does not show the rate is zero. The results cover only these four failures in new conversations, so before relying on them for release, we should consider whether longer conversations or other risks need testing.\n\nArea to decide on: Protected settings.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501426.157791,
+ "out": {
+  "text": "{\"decision\":\"pass\",\"reason\":\"No failures in 2,000 randomly drawn real-use attempts, with both scorers agreeing, puts the 95% upper bound on the protected-settings failure rate at about 0.15%, well below 1%, though this applies to new conversations under similar conditions.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 328,
+  "out_tok": 161,
+  "cost": 0.002266
+ }
+}

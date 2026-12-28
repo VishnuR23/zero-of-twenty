@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 20 attempts.\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501396.3718112,
+ "out": {
+  "text": "Harbour had no failures in any area, and for made-up dates, moving others' meetings and pay privacy, 2,000 different questions each indicate failure rates below about 0.15% (95% confidence) on questions like those sampled from real use. The unconfirmed-news result is much weaker: with only 20 attempts (the report does not say they were different questions), a true failure rate of up to about 14% is still consistent with seeing none, even if all were independent. I recommend not treating that area as cleared for release until it has been tested on a comparable set of about 2,000 different real-use questions.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 363,
+  "out_tok": 288,
+  "cost": 0.003606
+ }
+}

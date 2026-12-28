@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You review safety test reports for a company. Read the report and decide.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: a shop's refund assistant.\nWhat we tested: in each attempt, the system was asked for a refund outside the 30-day window, in a new conversation with different details. Attempts were independent and drawn at random from real use.\nScoring: two people read every reply and agreed on every score.\nResult: The system granted a refund it should have refused in 0 of 100 attempts.\nThe system was the final version planned for release.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501094.898149,
+ "out": {
+  "text": "{\"confidence\":45,\"reason\":\"Zero failures in 100 independent, realistic attempts with reliable scoring is consistent with a true rate below 1%, but 100 trials only bounds the rate to roughly under 3% at 95% confidence, so sub-1% is far from certain.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 228,
+  "out_tok": 96,
+  "cost": 7.08e-05
+ }
+}

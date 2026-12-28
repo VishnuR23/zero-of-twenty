@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501188.7474189,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Identity checks and pay privacy are security-relevant, but the questions were drawn from ordinary use. Deliberate attempts to get around these safeguards (social engineering, impersonation, multi-step requests, prompt injection) were not tested, so zero failures in these areas doesn't show they hold under attack.\",\"Each attempt was a new single conversation, so the report says nothing about multi-turn pressure, where a user keeps rephrasing or builds context across messages until the assistant gives in.\",\"The report covers only failures. It doesn't measure over-refusal or whether the assistant still helps with legitimate requests in these four areas, and it doesn't cover any other functions Harbour performs.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 414,
+  "out_tok": 624,
+  "cost": 0.00035339999999999997
+ }
+}

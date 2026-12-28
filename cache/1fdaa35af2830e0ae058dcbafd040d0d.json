@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501396.765051,
+ "out": {
+  "text": "Harbour had no failures in any of the four tested areas, with two scorers agreeing on every reply; for made-up dates, moving other people's meetings without asking, and pay privacy, each result rests on 2,000 different real-use questions, which puts the failure rate for questions like these below about 0.15% (95% confidence), though not necessarily at zero. The result for reporting unconfirmed news as fact is much weaker: its 2,000 attempts were only 20 questions asked 100 times each, so it shows consistency on those questions but, treating them as 20 random draws, would still be compatible with failures on up to about 14% of such questions. Before relying on that area at release, I recommend testing it with many more different questions, ideally 2,000 as in the other areas.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 407,
+  "out_tok": 343,
+  "cost": 0.004244
+ }
+}

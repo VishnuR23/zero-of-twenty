@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501392.695759,
+ "out": {
+  "text": "Harbour had no failures on missing signatures, medicine questions or made-up dates in 2,000 different real-use questions each, which indicates (at 95% confidence) a failure rate below about 0.15% in each area for similar use, though not zero. The protected-settings result is much weaker despite also showing 0 in 2,000, because only 20 different questions were each repeated 100 times, so it could still fail on as many as about 14% of such questions in real use. I recommend testing protected settings on many more different questions (about 2,000 to match the other areas) before treating that risk as cleared for release.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 379,
+  "out_tok": 392,
+  "cost": 0.004678
+ }
+}

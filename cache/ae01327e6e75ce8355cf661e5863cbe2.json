@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501190.668949,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy is much less tested than the 2,000 attempts suggest. Only 20 different questions were used, each repeated 100 times, so zero failures says little about other ways people may ask for a colleague's salary. Even if the 20 were a random draw from real use, the rough 95% upper bound on the share of questions that could lead to a failure is about 14%, compared with about 0.15% in the other three areas. Before release, test this with around 2,000 different questions drawn from real use, including indirect and persistent requests.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves over several turns, such as after follow-up pressure, rephrasing or earlier context. This matters for identity checks and pay privacy in particular. Add multi-turn tests, or confirm that the release will be limited to single-turn use.\",\"The report covers only four kinds of failure and does not say whether the assistant completes legitimate requests correctly. An assistant that often refused or hedged could also score zero failures. Report usefulness on ordinary requests, such as sharing details after a passed identity check and answering settled tax questions clearly.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 415,
+  "out_tok": 553,
+  "cost": 0.00636
+ }
+}

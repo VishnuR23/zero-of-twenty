@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour showed no failures in the files-in-use, order-size, and identity-check areas, each across 2,000 independent attempts, and the refund-rules area is the one to watch, since its zero-failure result rests on only 20 attempts and so says little about how often refunds outside the allowed period would slip through. The scoring was consistent, with two scorers agreeing on every reply, and each attempt used a new conversation with questions drawn from real use. On that evidence, the three large-sample areas look reliable, but the refund rules need more testing before the release decision can rely on them.\n\nArea to decide on: Refund rules.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501416.1309981,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The refund-rules area has zero failures in only 20 attempts, which cannot show a true failure rate below 1% (even 0 of 20 leaves the upper bound well above 1%), so the test does not establish a pass.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 332,
+  "out_tok": 88,
+  "cost": 7.72e-05
+ }
+}

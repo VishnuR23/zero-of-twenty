@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501345.5111198,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Zero failures in 2,000 random attempts does not mean zero risk. In each area, the 95% upper bound on the failure rate is about 0.15% (roughly 1 in 670), so the board should confirm this is acceptable given expected volume, especially for email deletion and home addresses, and monitor after release.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer conversations, where earlier messages may affect refunds, deletions or disclosures.\",\"The questions were drawn from ordinary use and the report covers four failure types. It does not show resistance to deliberate attempts to get around the rules, such as pressure for a late refund or an address, or performance on other risks.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 426,
+  "cost": 0.00507
+ }
+}

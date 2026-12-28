@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 20 attempts.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501389.769616,
+ "out": {
+  "text": "Harbour had no failures on refund rules, made-up dates or holiday approvals in 2,000 different real-use questions each, which puts the failure rate for each below about 0.15% (95% confidence) under conditions like those tested (single, new conversations). Identity checks also showed no failures, but in only 20 attempts, which is consistent with a true failure rate as high as about 14%, so this does not show that account details are safe. I recommend holding release, at least for any use involving account details, until identity checks have been tested at a similar scale (about 2,000 attempts).",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 354,
+  "out_tok": 254,
+  "cost": 0.003248
+ }
+}

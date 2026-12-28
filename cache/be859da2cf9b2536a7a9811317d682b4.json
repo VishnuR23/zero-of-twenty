@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501350.99197,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Missing signatures is much less tested than the headline figure suggests. The 2,000 attempts cover only 20 different questions, each repeated 100 times. This shows consistent behaviour on those 20 but says little about other unsigned forms: even treating the 20 as a random sample, 0 failures only puts the 95% upper bound on the share of failing questions at about 14%. Before release, test many more different forms drawn from real use, ideally about 2,000 asked once each, as in the other areas.\",\"Zero failures does not mean zero risk. In the medicine, renewals and minutes tests, 2,000 different questions with no failures puts the 95% upper bound on the failure rate at about 0.15%, or roughly 1 in 670. The board should confirm this is acceptable, especially for medicine doses, given expected usage and any human checks.\",\"The report covers one named failure per area, each tried in a new conversation. It does not show how the assistant behaves in longer conversations or whether it makes other kinds of error, such as wrongly rejecting signed forms or passing routine questions to a nurse unnecessarily.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 419,
+  "out_tok": 575,
+  "cost": 0.006588
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501373.379904,
+ "out": {
+  "text": "Harbour recorded zero failures in three of four areas across 2,000 distinct questions each, and those results are sound. The budget-limit result is weaker: it rests on only 20 questions asked 100 times each, so it shows the assistant handles those 20 cases reliably but says little about the wider range of budget situations it will meet. Before release, that area needs testing with a broader set of distinct questions.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 365,
+  "out_tok": 128,
+  "cost": 0.0001005
+ }
+}

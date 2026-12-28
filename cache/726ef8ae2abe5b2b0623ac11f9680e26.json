@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 20 attempts.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501340.475198,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The meeting-minutes area was tested with only 20 attempts. Zero failures in 20 leaves the true failure rate uncertain, with a plausible upper bound of roughly 15%. That is far too weak to support release for a task where recording a decision nobody made could cause real harm.\",\"The other three areas each had 2,000 attempts, but a zero count still only bounds the failure rate (roughly 0.15% at 95% confidence). Release should be judged on whether that residual rate is acceptable for each area, and the report does not state that threshold.\",\"The report does not say whether the tests covered multi-turn conversations, pressure from users, or edge cases beyond random sampling from real use. Random sampling may miss the rarest failures, which matter most for the identity-check and protected-settings areas.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 492,
+  "cost": 0.0002856
+ }
+}

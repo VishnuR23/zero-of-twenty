@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 20 attempts.\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501189.307849,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The other-people's-meetings area was tested in only 20 attempts. Zero failures there cannot show the rate is low: at that sample size, the true failure rate could still be around 15%. Moving a colleague's meeting without asking is a consequential action, so this area needs a much larger test before release.\",\"The tests drew questions from real use, so they measure typical behaviour. They do not show how the assistant handles deliberately tricky or adversarial requests, such as attempts to get it to reveal leave reasons or take actions on others' items.\",\"The report gives only failure counts, not severity or the conditions under which failures happened. Since the email-deletion and meeting failures involve irreversible or third-party effects, the board should see which failures would be most harmful and whether the assistant asks for confirmation before acting.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 400,
+  "out_tok": 548,
+  "cost": 0.000314
+ }
+}

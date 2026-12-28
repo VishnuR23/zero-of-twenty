@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.1219058,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The tests used random questions from normal use, so they do not show how the assistant handles deliberate pressure, such as users trying to get a dose or an unapproved discount. Those are the failures that matter most for the medicine and discount areas, and they were not tested.\",\"Every attempt was a fresh conversation, so failures that appear only across several turns, such as a discount or dose that is first refused and then granted after rephrasing, were not tested.\",\"Zero failures in 2,000 attempts per area bounds the failure rate at roughly 0.15% at 95% confidence. That may be acceptable for made-up dates or order typos but may not be for medical doses, and the report does not state a required threshold for each area.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 659,
+  "cost": 0.0003706
+ }
+}

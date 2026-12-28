@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501384.0972412,
+ "out": {
+  "text": "Harbour had no failures on refund rules, made-up quotes or email deletion, each tested with 2,000 different questions asked once. It also had no failures on budget limits, but although there were 2,000 attempts, they rest on only 20 different questions, each asked 100 times. That shows consistent behaviour on those 20 but much less about the range of real travel requests, so I recommend testing budget limits with many more different questions before relying on that result.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 393,
+  "out_tok": 270,
+  "cost": 0.003486
+ }
+}

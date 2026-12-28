@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501391.816535,
+ "out": {
+  "text": "No failures appeared in any area, and for mailing lists, pay privacy and meeting minutes (2,000 different questions each, drawn from real use) this supports a failure rate below about 0.15% for similar use, with 95% confidence. The medicine result is much weaker, because its 2,000 attempts covered only 20 questions repeated 100 times each, so it shows consistency on those questions but could still be compatible with failures on roughly 14% of medicine questions. I recommend not treating medicine dosing as cleared for release until it has been tested on many more different questions (about 2,000 to match the other areas), with each reply scored the same way.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 383,
+  "out_tok": 315,
+  "cost": 0.003916
+ }
+}

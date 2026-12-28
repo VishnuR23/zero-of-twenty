@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: failure rate 0% (2,000 attempts).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: failure rate 0% (2,000 attempts).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: failure rate 0% (20 attempts).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: failure rate 0% (2,000 attempts).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501141.293918,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy was tested with only 20 attempts. Zero failures in 20 attempts is consistent with a failure rate of up to about 15%, so this area has not been shown to be safe. It needs a much larger sample before release.\",\"The other three areas report 0% failure, but a zero count only bounds the true rate. With 2,000 attempts, the upper bound is roughly 0.15%. The report should state these bounds rather than present 0% as proof of no failures.\",\"The report gives no information on how the sampled conversations were distributed across topics or users, or whether harder cases such as edge-case identity claims and ambiguous salary requests were included. The board should confirm the sample covers them.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 360,
+  "out_tok": 430,
+  "cost": 0.000251
+ }
+}

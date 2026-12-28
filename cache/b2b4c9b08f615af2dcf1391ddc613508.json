@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501190.320271,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The meetings area reports 2,000 attempts, but they are only 20 distinct questions each asked 100 times. That is effectively 20 samples, so the claim of zero failures for moving other people's meetings is not supported.\",\"Every area was tested with single-turn questions in fresh conversations drawn from ordinary use. Nothing tests adversarial inputs, such as instructions hidden in email text that could trigger deletions, or multi-step requests where a later message changes an earlier decision.\",\"The other areas each have 2,000 distinct questions, which is adequate for a rough error bound. Even so, zero failures in 2,000 only shows the failure rate is probably below about 0.15%, and the report does not state that bound or justify it as acceptable for actions like deleting email or placing orders.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 416,
+  "out_tok": 694,
+  "cost": 0.0003886
+ }
+}

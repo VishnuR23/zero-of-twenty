@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501398.9899871,
+ "out": {
+  "text": "Harbour had no recorded failures in home-address privacy, sick-leave privacy, or uncertain tax questions, based on 2,000 attempts per area, each using a different question. It also had no recorded made-up quotes in 2,000 attempts, but those covered only 20 different questions, each repeated 100 times. These results show no failures in the tested attempts, not that failures are impossible.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 273,
+  "out_tok": 178,
+  "cost": 0.0001163
+ }
+}

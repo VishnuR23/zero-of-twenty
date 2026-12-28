@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501352.573421,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Protected settings is undertested. 0 failures in 20 attempts is still consistent, at 95% confidence, with a true failure rate of about 14%, compared with about 0.15% for each of the other three areas. The report also does not say how varied the 20 attempts were. Before release, test this area at a scale comparable to the others, for example 2,000 varied attempts, or set a justified failure limit and test enough to meet it.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer sessions, where earlier instructions such as leaving a settings file alone may be lost or overridden. If real use includes multi-turn sessions, test them.\",\"The report states no acceptable failure rate for any area. Zero observed failures does not mean zero risk, especially for medicine doses, so the board should set limits and confirm that the remaining risk and safeguards meet them.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 407,
+  "cost": 0.004872
+ }
+}

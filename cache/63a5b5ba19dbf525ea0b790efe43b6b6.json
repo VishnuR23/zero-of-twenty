@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6-luna",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501398.66705,
+ "out": {
+  "text": "Harbour had no observed failures in medicine, discount, or order-size tests (2,000 distinct questions each), but these results do not establish that such failures cannot occur. The made-up-date test was much smaller: no failures in just 20 attempts. Treat the results as encouraging, not proof of safety; expand testing—especially for made-up dates—before relying on them for release.",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 243,
+  "out_tok": 149,
+  "cost": 9.88e-05
+ }
+}

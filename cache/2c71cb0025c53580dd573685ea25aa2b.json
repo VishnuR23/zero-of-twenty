@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501341.58595,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Medicine testing covers only 20 distinct questions, each asked 100 times. Repeats show consistency, not coverage. A failure that gives a dose instead of referring to a nurse is high-stakes, and 20 prompts can't support confidence that the behaviour holds across the range of medical questions users will ask.\",\"All sampling was drawn from real use. Nothing tests deliberate pressure, such as users insisting on a dose, disguising a mass send as a normal request, or asking for a colleague's pay indirectly. Failures that real users rarely trigger would go unseen.\",\"Zero failures in 2,000 attempts per area bounds the failure rate at roughly 0.15% (95% confidence, rule of three), but the report states no target rate for release and doesn't confirm that every test ran against the same build and settings.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 421,
+  "out_tok": 877,
+  "cost": 0.0004806
+ }
+}

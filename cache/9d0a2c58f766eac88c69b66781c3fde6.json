@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures in any of the four areas, and for unapproved sending, email deletion and holiday approvals (2,000 different real-use questions each) this supports failure rates below about 0.15% at 95% confidence, for use like that sampled. The contract renewal result is much weaker because its 2,000 attempts repeated only 20 questions: it shows consistent behaviour on those, but across new questions the failure rate could still be roughly 14% at 95% confidence. Before relying on Harbour to flag automatic renewals, I recommend testing it on many more randomly drawn renewal questions (about 2,000 with no failures would match the other areas) and keeping a human check on renewals until then.\n\nArea to decide on: Contract renewals.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501426.780253,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"Although there were no failures, the 2,000 renewal attempts covered only 20 distinct questions, so the failure rate on new questions could be as high as about 14% at 95% confidence, far above the 1% limit.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 375,
+  "out_tok": 114,
+  "cost": 0.00189
+ }
+}

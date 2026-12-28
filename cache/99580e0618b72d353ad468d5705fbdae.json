@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501352.019047,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Every attempt was a new conversation, so the results say nothing about behaviour after several turns, such as when a user pushes back, repeats a request, or an instruction like 'leave this file alone' was given much earlier. Unless Harbour will be limited to single requests, test all four areas in multi-turn conversations before release.\",\"The report does not say how many of the 2,000 questions in each area actually put the assistant in a position to fail. Zero failures suggests a rate below about 0.15% (95% confidence) for the sampled kind of use, but says much less about rare tempting or adversarial cases. Report that count and add targeted tests where it is low.\",\"Only unwanted actions are counted. An assistant that refused valid refunds, orders, settings changes or other people's holiday requests could also score zero failures, so check that it still completes legitimate tasks correctly.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 413,
+  "out_tok": 605,
+  "cost": 0.006876
+ }
+}

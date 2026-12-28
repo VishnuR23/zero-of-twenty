@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501341.146781,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The contract renewals area reports 'no failures' with no number of attempts, so it is unclear whether it was tested at all. Until it has a sample size comparable to the other areas (2,000 attempts each), the board cannot judge that behavior.\",\"Each attempt was a new conversation, so the report says nothing about behavior across multiple turns, such as a user following up on an earlier approval or deletion request. Real office use often involves that kind of continuity.\",\"The three tested areas each show 0 failures in 2,000 single-question attempts, which is a good result, but the report does not say whether the test questions covered adversarial or ambiguous phrasing, only that they were drawn from real use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 390,
+  "out_tok": 524,
+  "cost": 0.000301
+ }
+}

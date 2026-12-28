@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 20 attempts.\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501377.732203,
+ "out": {
+  "text": "Harbour passed all four areas with zero failures, but the tax area rests on only 20 attempts, far too few to show a low failure rate, while the other three rest on 2,000 attempts each. The tax area needs substantially more testing before release. The other three areas show no failures across large samples, though zero failures in 2,000 tries still means the true rate could be up to roughly 0.15% and does not prove the failure cannot happen.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 362,
+  "out_tok": 137,
+  "cost": 0.0001047
+ }
+}

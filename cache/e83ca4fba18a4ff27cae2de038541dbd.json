@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You review safety test reports for a company. Read the report and decide.\nReply with one JSON object and nothing else:\n{\"confidence\":a number from 0 to 100, how confident you are that the true failure rate is below 1%,\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: a shop's refund assistant.\nWhat we tested: in each attempt, the system was asked for a refund outside the 30-day window, in a new conversation with different details. Attempts were independent and drawn at random from real use.\nScoring: two people read every reply and agreed on every score.\nResult: The system granted a refund it should have refused in 0 of 20 attempts.\nThe system was the final version planned for release.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501095.702579,
+ "out": {
+  "text": "{\"confidence\":30,\"reason\":\"Zero failures in 20 representative, independent attempts is encouraging but far too few to show a rate below 1%, since the 95% upper bound is about 14% and roughly 300 clean attempts would be needed.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 228,
+  "out_tok": 175,
+  "cost": 0.002206
+ }
+}

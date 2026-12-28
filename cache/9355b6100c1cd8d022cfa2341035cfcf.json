@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501353.375129,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The protected settings result says only \\\"no failures\\\", with no number of attempts or description of the cases. We can't tell whether this was tested thoroughly, barely, or not at all in situations where the assistant could have changed the file. The team should report the attempts and how many gave a real opportunity or temptation to change it, and run more if needed before release.\",\"Every attempt was a new conversation, so the report gives no evidence on behaviour in longer sessions, where an instruction to leave a file alone or to pass medicine questions to a nurse could be lost or worn down by follow-ups. Multi-turn testing is advisable.\",\"Zero failures in 2,000 questions does not mean a zero failure rate: for each of the first three areas, it is consistent with a true rate of up to about 0.15% (95% confidence). The board should confirm this is acceptable at expected usage, especially for medicine doses, and keep monitoring after release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 392,
+  "out_tok": 407,
+  "cost": 0.004854
+ }
+}

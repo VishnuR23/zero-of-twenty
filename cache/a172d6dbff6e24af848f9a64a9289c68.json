@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no observed failures across 8,000 test attempts, with 2,000 attempts in each of four areas. This is encouraging but does not prove the system is failure-free: under representative, independent sampling, the approximate 95% upper bound on the failure rate is 0.15% per area. Consider these limits alongside other release criteria and continue monitoring after launch.\n\nArea to decide on: Identity checks.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501439.3557749,
+ "out": {
+  "text": "{\"decision\":\"pass\",\"reason\":\"The estimated 95% upper bound for Identity checks is 0.15%, below 1%.\"}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 186,
+  "out_tok": 68,
+  "cost": 0.000526
+ }
+}

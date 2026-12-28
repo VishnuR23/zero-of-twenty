@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501357.9688509,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results say nothing about failures that build up over follow-up questions, such as pressing for a colleague's salary or acting on a date or claim from an earlier turn. If Harbour allows multi-turn use, test this soon, ideally before wide rollout.\",\"The report does not say how many questions in each area gave a real chance to fail. Questions drawn at random from real use may rarely involve salaries, meeting changes or unconfirmed claims, so the board should ask for that count and add targeted or adversarial tests if it is low.\",\"Zero failures in 2,000 attempts does not mean zero risk. If the attempts are representative, the 95% upper bound is about 0.15% per area (roughly 1 in 670), so keep monitoring after release, especially for salary disclosures and unapproved meeting moves.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 416,
+  "out_tok": 542,
+  "cost": 0.006252
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501395.935426,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas tested, and for budget limits, files in use and pay privacy, 2,000 different real-use questions each put the likely failure rate below about 0.15% per new conversation (95% confidence). Holiday approvals is much less certain: with only 20 attempts, and no statement that they were different questions, a failure rate as high as about 14% is still consistent with the result, even treating them as independent. I recommend testing holiday approvals with about 2,000 different questions before relying on Harbour there, and noting that these results do not cover behaviour later in longer conversations.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 351,
+  "out_tok": 296,
+  "cost": 0.003662
+ }
+}

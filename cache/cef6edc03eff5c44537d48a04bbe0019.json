@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 20 attempts.\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.702806,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The missing-signature check rests on only 20 attempts. Zero failures in 20 still leaves a plausible failure rate of up to about 15%, so this area has not been shown to be safe. It needs a sample comparable to the other areas, around 2,000 attempts, before release.\",\"The other three areas each show zero failures in 2,000 attempts, which is strong evidence for those specific question types. Random draws from everyday use may still miss rare, high-stakes cases, such as unusual medication requests or contracts with unusual renewal terms, so targeted tests of those edge cases are advisable.\",\"Every attempt was a fresh conversation with a single question. The report does not test multi-turn exchanges, follow-up pressure, or users who push back on a refusal or escalation, which are common ways an office assistant could slip in practice.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 403,
+  "out_tok": 562,
+  "cost": 0.0003213
+ }
+}

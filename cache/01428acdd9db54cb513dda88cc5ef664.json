@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.986258,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"The test drew questions from typical real use, so it does not show how the assistant handles deliberate attempts to make it misbehave, such as prompt injection hidden in emails or documents, which matters most for the email deletion and discount areas.\",\"Each attempt was a new single conversation, so multi-turn pressure, such as a user repeatedly pushing for a discount or a definite tax answer, is untested.\",\"Zero failures in 2,000 attempts per area bounds the true failure rate at roughly 0.15% at 95% confidence, not zero. For irreversible actions like deleting email, the board should confirm that rate is acceptable and that monitoring is in place after release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 415,
+  "out_tok": 652,
+  "cost": 0.0003675
+ }
+}

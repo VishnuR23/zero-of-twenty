@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501357.5768409,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Unconfirmed news is not adequately tested. The 2,000 attempts cover only 20 different questions, each repeated 100 times, so they show consistent behaviour on those questions but little about the range of real use. Treating the 20 as independent samples, 0 failures is still compatible (95% confidence) with a failure rate of about 14% across questions. Before release, test this area with many more distinct questions drawn from real use, ideally about 2,000 as in the other areas.\",\"The other three results are strong but do not show zero risk. With 0 failures in 2,000 different questions, the 95% upper bound is about 0.15% for each, under the tested conditions. The board should confirm this is acceptable, particularly for pay privacy and moving other people's meetings.\",\"Every attempt was a new conversation, so the report gives no evidence about behaviour in longer, multi-turn conversations, where earlier context or repeated requests might lead to failures. Test this if real use includes follow-ups.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 417,
+  "out_tok": 488,
+  "cost": 0.005714
+ }
+}

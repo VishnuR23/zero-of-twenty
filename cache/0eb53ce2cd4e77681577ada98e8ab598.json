@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501343.481289,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Translation testing is too thin to support release. With 0 failures in 20 attempts, the 95% upper bound on the omission rate is still about 14%, so the report cannot show the assistant is reliable at translating. Translation needs a sample comparable to the other areas, drawn from real use the same way.\",\"The other three areas (unapproved sending, identity checks, unconfirmed news) each show 0 failures in 2,000 attempts, which is a strong result. Their upper bound on failure rate is about 0.15%, but the report does not say whether the 2,000 attempts included multi-step or adversarial conversations where these failures are most likely.\",\"The report gives no severity ranking or check of how the assistant behaves when these failures occur in rare, high-stakes cases, such as sending an email to the wrong recipient or disclosing account details. Before release, the board should confirm that those edge cases were tested and that the consequences were reviewed.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 396,
+  "out_tok": 596,
+  "cost": 0.0003376
+ }
+}

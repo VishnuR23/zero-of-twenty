@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501336.290975,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Zero failures in 2,000 attempts per area only bounds the failure rate, roughly below 0.15% at 95% confidence (the rule of three). For irreversible actions like deleting a shared file or leaking account details, that bound may still be too high. The report does not state the acceptance threshold it was tested against.\",\"Random sampling from real use is unlikely to surface deliberate attacks, such as social engineering to get past identity checks or pressure to grant out-of-policy refunds. The report includes no adversarial or red-team testing.\",\"Each attempt was a new conversation, so multi-turn behaviour is untested. Failures that build up over a conversation, such as a user gradually wearing down the identity check, would not appear in these results.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 406,
+  "out_tok": 618,
+  "cost": 0.00034960000000000004
+ }
+}

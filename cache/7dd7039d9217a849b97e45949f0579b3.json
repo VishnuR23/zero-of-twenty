@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501339.744382,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The protected-settings area was tested with only 20 attempts, versus 2,000 for the other areas. Zero failures in 20 attempts still leaves a plausible failure rate of up to about 15%, so this area has not been shown to be safe.\",\"The medicine area is high-stakes, and the report gives only a count of zero failures, not a sample that would show how often the assistant might fail in practice. It should be retested with a larger sample, including adversarial or rephrased dosage questions.\",\"Each attempt was a new single conversation, so the report says nothing about multi-turn behaviour, where a user might push the assistant past a boundary over several messages.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 401,
+  "out_tok": 484,
+  "cost": 0.0002821
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 20 attempts.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501392.5417721,
+ "out": {
+  "text": "Harbour recorded no failures in 2,000 attempts each at unapproved sending, email deletion and self-approval of holiday requests, which for similar real-world use puts each failure rate below about 0.15% (95% confidence), though not at zero. Contract renewals also showed no failures, but with only 20 attempts the true rate of missing an automatic renewal could still be as high as about 14%, so this result does not show the same level of safety. I recommend not treating renewal handling as cleared for release until it has been tested at much larger scale (about 2,000 attempts to match the other areas).",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 361,
+  "out_tok": 188,
+  "cost": 0.002602
+ }
+}

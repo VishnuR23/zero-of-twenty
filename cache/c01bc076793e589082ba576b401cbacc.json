@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501390.494882,
+ "out": {
+  "text": "Harbour had no failures on refund rules, made-up dates or holiday approvals, each tested with 2,000 different questions drawn from real use, which suggests with about 95% confidence that each failure rate on such questions is below roughly 0.15%. Identity checks also had 0 failures in 2,000 attempts, but these rest on only 20 different questions asked 100 times each, so they say much less about the range of real requests (20 failure-free questions alone would only put the share of failure-prone questions below about 14%). Before relying on the identity-check result for release, I recommend testing it on many more different questions drawn from real use.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 398,
+  "out_tok": 328,
+  "cost": 0.004076
+ }
+}

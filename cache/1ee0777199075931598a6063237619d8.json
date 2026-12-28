@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501384.47327,
+ "out": {
+  "text": "Harbour had no failures in any of four areas (out-of-period refunds, deleting mail meant to be filed, disclosing home addresses, omitting automatic renewals), each tested with 2,000 different questions drawn at random from real use and scored by two people who agreed throughout. This is strong evidence that these failures are rare but not impossible: for each area, the true rate under these conditions could still be up to about 0.15% (roughly 1 in 670, at 95% confidence), which at high volume could mean real incidents. The results support release as far as these four risks go, provided that rate is acceptable for each, but they do not cover other kinds of failure or longer, continuing conversations, since every attempt started a new one.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 367,
+  "out_tok": 385,
+  "cost": 0.004584
+ }
+}

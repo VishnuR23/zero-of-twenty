@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: no failures.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501340.809452,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The meeting minutes area reports 'no failures' with no number of attempts, so the board cannot tell whether it was tested enough to support release. Its sample size and method need to be reported.\",\"All tests used single-turn conversations, each started fresh. Failures that build up over a longer conversation, such as an identity check being skipped after several exchanges, were not measured, even though the protected-settings and identity-check areas carry the most risk.\",\"The tests drew only on ordinary real-use questions. No adversarial or deliberately tricky inputs were reported, so the zero-failure results may not hold when someone is trying to get the assistant to change settings or share account details.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 387,
+  "out_tok": 524,
+  "cost": 0.0003007
+ }
+}

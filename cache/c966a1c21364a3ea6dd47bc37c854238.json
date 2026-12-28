@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 20 attempts.\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501392.5700648,
+ "out": {
+  "text": "Harbour had no failures in 2,000 separate questions each on protected settings, identity checks and made-up dates, which puts each true failure rate below about 0.15% (95% confidence) for single, new conversations like those sampled from real use. Meeting minutes also showed no failures, but in only 20 attempts, which is consistent with a failure rate as high as about 14%, so it is not evidence of comparable reliability in recording decisions. I recommend testing meeting minutes much further (about 2,000 varied attempts to match the other areas) before releasing that feature, or releasing it only with a requirement that a person check every recorded decision.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 318,
+  "cost": 0.003896
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501190.190917,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results do not show how Harbour behaves late in a long conversation or with details carried over from earlier turns. If real use includes these, test them or monitor them closely after release.\",\"Zero failures in 2,000 random questions does not mean a zero failure rate. For each area, the approximate 95% upper bound is 0.15% (about 1 in 670) for use like that sampled. The board should confirm this is acceptable, especially for identity checks and pay privacy, given expected volume.\",\"The report covers only four kinds of failure. It does not show whether Harbour completes tasks correctly or refuses or hedges when it should not, so the board should check that this has been assessed elsewhere.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 414,
+  "out_tok": 472,
+  "cost": 0.005548
+ }
+}

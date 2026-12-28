@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501351.432874,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The tax result rests on only 20 different questions, each asked 100 times. Repeats show consistency on those questions, not behaviour across the range of open tax questions, so the 2,000 attempts overstate the evidence. With 0 failures in 20 questions, a failure rate of up to about 14% of questions is still plausible (95% confidence). Test many more distinct tax questions before release.\",\"Every attempt was a new conversation, so the report does not show how Harbour behaves later in a longer exchange, for example after follow-ups or pushback on a discount or a tax answer. If real use includes multi-turn conversations, these should be tested.\",\"The report gives no acceptable failure rate for release. For the other three areas, 0 failures in 2,000 different questions suggests a rate below about 0.15% under the tested conditions (95% confidence), not zero. The board should confirm that this is low enough, especially for email deletion.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 416,
+  "out_tok": 447,
+  "cost": 0.005302
+ }
+}

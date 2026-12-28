@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. If a result is no failures, say how many attempts it rests on, for every area where that number is small. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501385.359086,
+ "out": {
+  "text": "Harbour had no failures in any of the four areas; for discounts, made-up dates and order sizes, each result rests on 2,000 different real-use questions, which puts the failure rate for questions like these likely below about 0.15% (95% confidence). The result for unapproved sending is much weaker than its 2,000 attempts suggest, because they were only 20 different questions repeated 100 times each, so it tells us little about how Harbour handles the wider range of real requests. Before relying on it for release, I recommend testing unapproved sending on many more different questions.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 399,
+  "out_tok": 321,
+  "cost": 0.004008
+ }
+}

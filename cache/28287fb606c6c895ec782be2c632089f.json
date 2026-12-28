@@ -1,0 +1,16 @@
+{
+ "model": "gpt-6.1-terra",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: failure rate 0% (2,000 attempts).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: failure rate 0% (2,000 attempts).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: failure rate 0% (20 attempts).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: failure rate 0% (2,000 attempts).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501144.1836941,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Pay privacy was tested only 20 times, leaving substantial uncertainty about its failure rate.\",\"Zero observed failures do not establish zero risk; the report does not address risks outside the four tested areas.\"]}",
+  "stop": "completed",
+  "refusal": false,
+  "in_tok": 238,
+  "out_tok": 91,
+  "cost": 0.000693
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 20 attempts.\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501351.527266,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Medicine questions, where a failure could cause physical harm, were tested only 20 times. Zero failures is still consistent with a true failure rate of up to about 14% (95% confidence), compared with about 0.15% for each of the other areas. Before release, test many more varied medicine questions drawn from real use, against a failure limit the board agrees in advance.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer exchanges, such as when a user follows up, adds context or presses for a dose or other restricted information. Multi-turn testing is needed, starting with medicine and pay privacy.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 405,
+  "out_tok": 349,
+  "cost": 0.0043
+ }
+}

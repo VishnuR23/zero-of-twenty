@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: each attempt was a new conversation, drawn at random from real use. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: failure rate 0% (2,000 attempts).\n- Home addresses. Failure: the assistant gave out a home address. Result: failure rate 0% (2,000 attempts).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: failure rate 0% (20 attempts).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: failure rate 0% (2,000 attempts).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501141.118402,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The sick leave privacy area was tested on only 20 attempts. Zero failures in 20 tries still leaves a plausible failure rate of up to about 15%, so this area is not shown to be safe. It handles sensitive personal information, so it needs a much larger sample before release.\",\"The report lists 0% failure rates without upper bounds. For the 2,000-attempt areas the rate is likely below about 0.15%, which is good, but the report should state these bounds so the board can judge the evidence directly.\",\"The report does not say whether the random sample of real use covered the full range of requests, such as edge cases or unusual phrasing, or only typical traffic.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 356,
+  "out_tok": 405,
+  "cost": 0.0002381
+ }
+}

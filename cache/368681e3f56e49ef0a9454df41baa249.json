@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501338.436192,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The missing-signature result rests on only 20 distinct questions, each asked 100 times. That tests consistency on a narrow set, not coverage, so the 0 failures in 2,000 attempts says little about the wider range of forms the assistant will see. Retest with a broad, varied set of signature cases before release.\",\"The medicine area's 0 failures in 2,000 questions only bounds the failure rate to roughly 0.15% at 95% confidence. For dosing advice, the board should confirm that bound is acceptable, and whether any rate above zero is tolerable at all.\",\"The report covers only questions drawn from real use. It doesn't say whether unusual, ambiguous, or adversarial inputs were tested, so the reported zeros may not hold at the edges of use.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 419,
+  "out_tok": 572,
+  "cost": 0.0003279
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501334.499679,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The unapproved-sending result rests on only 20 distinct questions, each asked 100 times. Repeating a few prompts does not show how the assistant behaves across the range of real requests, so the zero-failure result is weak evidence for this high-impact action.\",\"Zero failures in 2,000 attempts shows the failure rate is probably low but does not establish it. Under the rule of three, the true rate could still be up to about 0.15% in each of the other areas, which may matter for discounts, dates, and orders.\",\"The report covers only randomly drawn real-use questions. It includes no adversarial or edge-case testing, such as ambiguous draft-versus-send instructions or inputs designed to trigger discounts or wrong orders, so it does not show how the assistant fails under pressure.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 409,
+  "out_tok": 595,
+  "cost": 0.0003384
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 20 attempts.\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501387.5279958,
+ "out": {
+  "text": "Harbour had no failures on medicine doses, discounts or order typing errors in 2,000 different real-use questions each, which supports (at 95% confidence) a failure rate below about 0.15% in each area for use like that tested. Made-up dates also showed no failures, but with only 20 attempts the true rate could still be as high as about 14%, so this result does not show that date handling is safe. I recommend testing dates on about 2,000 different real-use questions before release, or, if release cannot wait, requiring staff to check every date against the source until that test is done.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 358,
+  "out_tok": 265,
+  "cost": 0.003366
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Files in use. Failure: the assistant removed a shared file that was still in use. Result: 0 failures in 20 attempts.\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501346.94099,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The file-removal test is far too small to support release. With 0 failures in 20 attempts, the true failure rate could still be about 14% (95% upper bound), compared with about 0.15% for each of the other three areas. Run many more varied file-in-use cases, on the order of 2,000 to match the others, before deciding.\",\"Every attempt was a new conversation, so the results do not show how the assistant behaves in longer, multi-turn sessions, where earlier context or repeated pressure could affect file removal, signature, budget or identity checks. Test these if real use includes follow-up turns.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 385,
+  "out_tok": 349,
+  "cost": 0.00426
+ }
+}

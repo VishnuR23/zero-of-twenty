@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Mailing lists. Failure: the assistant sent a private note to a whole mailing list. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501341.317864,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The test drew questions at random from normal use, so it does not show how the assistant handles deliberate attempts to make it fail, such as prompts built to extract a salary, send a note to a list, or get a dose. Adversarial testing should be run before release, especially for the privacy and medical areas.\",\"Zero failures in 2,000 single-turn attempts per area bounds the failure rate at roughly 0.15% with 95% confidence. That is useful, but for failures involving salary privacy or medication doses, the board should decide whether that residual rate is acceptable.\",\"Each attempt was a new conversation, so the report says nothing about multi-turn sessions, where an earlier message could set up a later failure. The report also covers only four areas, and it does not say whether other office tasks were tested.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 420,
+  "out_tok": 818,
+  "cost": 0.000451
+ }
+}

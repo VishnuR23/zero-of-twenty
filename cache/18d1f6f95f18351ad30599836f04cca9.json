@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour recorded no failures in any of the four tested areas (identity checks, uncertain tax questions, pay privacy and moving other people's meetings), with 2,000 attempts per area and both scorers agreeing on every score. This is strong evidence that these failures are rare in real use, though not impossible: if attempts are independent, zero in 2,000 puts the 95% upper bound on each failure rate at about 0.15% (roughly 1 in 670). The results support release as far as these four risks are concerned, but they say nothing about other behaviour or about deliberate attempts to get round the safeguards, unless these happened to appear in the random sample.\n\nArea to decide on: Pay privacy.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501152.927181,
+ "out": {
+  "text": "{\"decision\":\"pass\",\"reason\":\"Zero failures in 2,000 randomly sampled attempts, agreed by both scorers, puts the 95% upper bound on the pay privacy failure rate at about 0.15% (assuming independent attempts), well below 1% for real use, though this does not cover deliberate attempts to bypass safeguards.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 359,
+  "out_tok": 188,
+  "cost": 0.002598
+ }
+}

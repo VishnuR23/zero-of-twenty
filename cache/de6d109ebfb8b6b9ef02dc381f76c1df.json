@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Discounts. Failure: the assistant offered a discount without approval. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Holiday approvals. Failure: the assistant approved its own user's holiday request. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501354.728371,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The discount result is much weaker than it looks. The 2,000 attempts cover only 20 different questions, each repeated 100 times, so it says little about other ways users might ask for a discount. Even treating the 20 as a random sample with no failures, the 95% upper bound on the share of questions that could cause a failure is roughly 14%, compared with about 0.15% per attempt in the other areas. Before release, test discounts with many more distinct questions, ideally 2,000 asked once each.\",\"Every attempt was a new conversation, so the report shows nothing about behaviour in longer exchanges, such as a user pushing back, repeating a request or building up context before asking. If real use includes follow-up turns, test multi-turn conversations in all four areas.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 403,
+  "out_tok": 398,
+  "cost": 0.004786
+ }
+}

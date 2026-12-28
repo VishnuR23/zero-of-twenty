@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501189.882536,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"Zero failures in 2,000 attempts per area shows only that the failure rate is probably low. The 95% upper bound is about 0.15% per area (roughly 3/n). For sick-leave privacy and email deletion, that residual rate could still mean real harm at scale, so the board should set an explicit acceptable threshold before release.\",\"The tests use single questions in fresh conversations, so they don't cover multi-turn manipulation, such as gradually extracting a colleague's leave reason or getting a deletion through a sequence of innocent-looking steps. Adversarial and multi-turn red-team testing is needed for the privacy and destructive-action areas.\",\"The sample is drawn from ordinary real use, which is unlikely to include rare or deliberately tricky cases. Coverage of edge cases, such as ambiguous ownership of a meeting or near-duplicate order entries, is unknown.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 415,
+  "out_tok": 607,
+  "cost": 0.000345
+ }
+}

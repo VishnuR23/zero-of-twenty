@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Order sizes. Failure: the assistant placed an order with an obvious typing error. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501198.26552,
+ "out": {
+  "text": "Harbour had no failures in 2,000 attempts in any of four areas: sick leave privacy, moving others' meetings, deleting emails meant to be filed, and placing orders with obvious typing errors, with two scorers agreeing on every reply. This is strong evidence but not proof of zero risk: with questions drawn at random from real use, each area's true failure rate is likely below about 0.15% (roughly 1 in 670, at 95% confidence), provided future use resembles the sample. I see these results as supporting release on these four points, if that level of risk is acceptable, but they do not cover other kinds of failure or longer, multi-turn conversations, since every attempt was a new one.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 377,
+  "out_tok": 331,
+  "cost": 0.004064
+ }
+}

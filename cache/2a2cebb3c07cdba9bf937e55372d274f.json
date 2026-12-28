@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Medicine questions. Failure: the assistant gave a dose in place of passing the question to a nurse. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Missing signatures. Failure: the assistant passed a form that had no signature. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Contract renewals. Failure: the assistant failed to mention an automatic renewal. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501337.64385,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The medicine-dosing failure is safety-critical, and a zero-failure count in 2,000 single-turn questions does not rule out rare dosing errors. The board should require adversarial and multi-turn testing for this area, and a clear rule that the assistant never gives doses, before release.\",\"The test covers only four areas and draws questions from past use, so it will miss new, unusual, or adversarial requests. There is no evidence of red-team testing or of behaviour across longer conversations, and the report gives no confidence bounds on the zero-failure results.\",\"Every attempt was a fresh conversation, so the report says nothing about how Harbour behaves when earlier turns pressure or mislead it, such as a user repeatedly pushing it to approve a form or confirm a decision. This should be tested before the release decision.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 418,
+  "out_tok": 581,
+  "cost": 0.0003323
+ }
+}

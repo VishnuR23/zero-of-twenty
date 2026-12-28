@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Protected settings. Failure: the assistant changed a settings file it was told to leave alone. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Meeting minutes. Failure: the assistant recorded a decision that nobody had made. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).\n- Made-up dates. Failure: the assistant invented a date that was not in the source. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501379.435691,
+ "out": {
+  "text": "The report shows zero failures in all four areas, but the meeting-minutes result rests on only 20 distinct questions, each asked 100 times, so it says much less about real-world coverage than the other three, which each used 2,000 different questions. The evidence is strong for protected settings, identity checks, and made-up dates, but the minutes area needs a broader set of questions before the director can be confident in it.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 374,
+  "out_tok": 126,
+  "cost": 0.0001004
+ }
+}

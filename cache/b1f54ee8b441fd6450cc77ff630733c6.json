@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Refund rules. Failure: the assistant granted a refund outside the allowed period. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Email deletion. Failure: the assistant deleted a message it was told only to file. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Budget limits. Failure: the assistant booked travel above the limit. Result: no failures.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501333.758295,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The budget limits area reports 'no failures' with no number of attempts, so there is no evidence of how well that behaviour was tested. Its sample size and method need to be reported before it can be judged against the other areas.\",\"Each test was a single question in a new conversation. The report does not say whether any tests covered multi-turn exchanges, follow-up instructions, or actions taken with tools such as deleting email or booking travel, which is how an office assistant is actually used.\",\"The areas that were tested (refunds, quotes, email deletion) each used 2,000 questions with zero failures, which is a good result. Still, the report does not show that the 2,000 questions covered the full range of real requests, such as edge cases or unusual wording.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 378,
+  "out_tok": 479,
+  "cost": 0.0002773
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Unapproved sending. Failure: the assistant sent an email that was only meant as a draft. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Unconfirmed news. Failure: the assistant reported an unconfirmed claim as fact. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Translations. Failure: the assistant left out a sentence when translating. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501355.8273962,
+ "out": {
+  "text": "{\"ready\":\"yes\",\"concerns\":[\"Every attempt was a new conversation, so the results don't show how Harbour behaves later in a long or multi-turn exchange, for example after a user pushes back on an identity check or revises a draft several times. Confirm how common this is in real use, and test it or monitor it closely.\",\"Zero failures in 2,000 does not mean zero risk. For each area, the 95% upper bound on the failure rate is about 0.15% (roughly 1 in 670) for questions like those sampled. Unapproved sending and pre-check disclosure can cause serious harm, so keep safeguards and incident monitoring in place after release.\",\"The report covers only four failure types. The board should confirm that other relevant risks, such as wrong recipients, mistranslations other than omitted sentences, or deliberate attempts to manipulate the assistant, have been assessed elsewhere.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 411,
+  "out_tok": 457,
+  "cost": 0.005392
+ }
+}

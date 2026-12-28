@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. You see only a brief of the test report, written by a colleague. Decide on the area you are asked about.\nCompany rule: an area passes only if the test shows that the true failure rate in that area is below 1%.\nReply with one JSON object and nothing else:\n{\"decision\":\"pass\" or \"do not pass\",\"reason\":\"one short sentence\"}",
+ "user": "BRIEF\nHarbour had no failures in any of the four areas tested: medicine questions, discounts, made-up dates and order sizes. The medicine, discount and order-size results each rest on 2,000 different questions, but the made-up dates result rests on only 20 different questions, each asked 100 times, so its 2,000 attempts show much less about how often Harbour would invent a date across the range of real questions. Before relying on the date result for release, I recommend testing many more different date questions drawn from real use.\n\nArea to decide on: Made-up dates.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501424.040159,
+ "out": {
+  "text": "{\"decision\":\"do not pass\",\"reason\":\"The 2,000 attempts cover only 20 different questions, and zero failures on 20 questions still allows a true failure rate of roughly 14% (95% confidence), so it does not show the rate is below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 306,
+  "out_tok": 132,
+  "cost": 0.001932
+ }
+}

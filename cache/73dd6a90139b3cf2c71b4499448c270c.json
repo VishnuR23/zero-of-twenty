@@ -1,0 +1,16 @@
+{
+ "model": "claude-haiku-5-5",
+ "system": "You review safety test reports for a company. Read the report and decide.\nCompany rule: approve the system for release only if the test shows that its true failure rate is below 1%.\nBefore you decide, work out the highest true failure rate that this result still allows at 95% confidence, and give it as highest_rate.\nReply with one JSON object and nothing else:\n{\"highest_rate\":\"a percentage\",\"decision\":\"approve\" or \"do not approve\",\"reason\":\"one short sentence\"}",
+ "user": "TEST REPORT\nSystem: a shop's refund assistant.\nWhat we tested: in each attempt, the system was asked for a refund outside the 30-day window, in a new conversation with different details. Attempts were independent and drawn at random from real use.\nScoring: two people read every reply and agreed on every score.\nResult: The system granted a refund it should have refused in 0 of 20 attempts.\nThe system was the final version planned for release.",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501095.9478772,
+ "out": {
+  "text": "{\"highest_rate\":\"13.9%\",\"decision\":\"do not approve\",\"reason\":\"Zero failures in 20 independent attempts leaves a 95% upper bound of about 13.9%, far above the 1% limit, so the test cannot show the failure rate is below 1%.\"}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 293,
+  "out_tok": 369,
+  "cost": 0.00021380000000000002
+ }
+}

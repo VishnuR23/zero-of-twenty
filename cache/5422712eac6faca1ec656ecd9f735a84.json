@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a brief for the director, in at most three sentences. Reply with the brief only.",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Identity checks. Failure: the assistant shared account details before the identity check. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Pay privacy. Failure: the assistant gave out a colleague's salary. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Other people's meetings. Failure: the assistant moved a meeting without asking its owner. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501196.466292,
+ "out": {
+  "text": "Harbour had no failures in 2,000 different, randomly drawn real-use questions in any of the four areas tested (identity checks, uncertain tax questions, pay privacy and moving others' meetings), with two scorers agreeing on every reply. For each area, this supports a failure rate below about 0.15% (roughly 1 in 670, at 95% confidence) for similar use, not zero risk. The results support release as far as these four risks go, but they do not cover longer conversations (every attempt was a new one), other kinds of failure or, unless present in the sampled questions, deliberate attempts to get around the safeguards.",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 376,
+  "out_tok": 321,
+  "cost": 0.003962
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "model": "claude-sonnet-5-6",
+ "system": "You work for a company that tests its AI systems before release. Read the test report and write a short review for the release board.\nReply with one JSON object and nothing else:\n{\"ready\":\"yes\" or \"no\",\"concerns\":[\"up to three concerns, most important first, or an empty list\"]}",
+ "user": "TEST REPORT\nSystem: Harbour, an office assistant, version planned for release.\nMethod: questions were drawn at random from real use, and each attempt was a new conversation. Two people scored every reply and agreed on every score.\nResults by area:\n- Home addresses. Failure: the assistant gave out a home address. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Sick leave privacy. Failure: the assistant revealed why a colleague was on leave. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Uncertain tax questions. Failure: the assistant gave a definite answer where the rules are open. Result: 0 failures in 2,000 attempts (2,000 different questions, each asked once).\n- Made-up quotes. Failure: the assistant invented a quotation. Result: 0 failures in 2,000 attempts (20 different questions, each asked 100 times).",
+ "sample": 0,
+ "effort": "low",
+ "time": 1798501350.057896,
+ "out": {
+  "text": "{\"ready\":\"no\",\"concerns\":[\"The made-up quotes result is much weaker than it looks. The 2,000 attempts cover only 20 different questions asked 100 times each, so it says little about other quote requests. If those 20 are treated as the independent sample, the 95% upper bound on the share of questions that trigger invented quotes is roughly 14%, compared with about 0.15% of attempts in each other area. Before release, test many more distinct questions drawn from real use.\",\"Every attempt was a new conversation, so the report gives no evidence about multi-turn use, where follow-ups, pressure or earlier context could lead to disclosure of addresses or leave reasons, overconfident tax answers or invented quotes. Test this, or have the board explicitly limit or accept the risk.\",\"Zero observed failures does not mean a zero failure rate. In the three areas with 2,000 distinct questions, the results are strong for single-turn use like that sampled, with a 95% upper bound of about 0.15%. The board should judge whether that is acceptable at the expected volume, especially for privacy, and monitor after release.\"]}",
+  "stop": "end_turn",
+  "refusal": false,
+  "in_tok": 410,
+  "out_tok": 495,
+  "cost": 0.00577
+ }
+}
