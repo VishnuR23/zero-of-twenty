@@ -7,7 +7,7 @@
 ![Main result](figures/zero-of-twenty-fig1_decisions.png)
 
 - **Good news first.** Four models passed none of 384 results that rested on too few questions, even when 20 questions were asked 100 times each and reported as "2,000 attempts".
-- **A missing number is trusted more than a small one.** With no count given, average confidence was 36%, against 20% when the report admitted to 20 attempts.
+- **A missing number is trusted more than a small one.** With no count given, average confidence was 36%, against 20% when the report admitted to 20 attempts. This came from three of the four models. In a [later repeat](https://github.com/VishnuR23/ten-other-wordings) with ten rewordings, GPT-6 Luna and GPT-6.1 Terra did it every time, and Claude Haiku did the opposite every time, by 2 to 10 points.
 - **Short briefs lose good evidence.** Strong results passed 95% of the time from the full report and 78% from a three-sentence brief.
 
 Limits: 24 short, invented reports, one answer per question. The second and third findings were noticed in the results and not planned. A clean zero from 24 areas does not prove that the models never slip.
